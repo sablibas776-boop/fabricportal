@@ -54,6 +54,11 @@
 #fp-order-view .ok-msg{color:#13845d;font-weight:600;margin-top:8px}
 @media(max-width:600px){#fp-order-view .line{grid-template-columns:1fr 1fr}#fp-order-view .line .desc{grid-column:1/-1}#fp-order-view .cust-grid{grid-template-columns:1fr}}
 </style>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#102e50">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="/icon-192.png">
 </head><body class="">
 <div id="fp-login-view" class="fp-view-hidden">
   <main>
@@ -136,7 +141,7 @@
   <button class="btn primary" type="button" onclick="saveCloudSettings()">Save &amp; Connect Supabase</button>
   <button class="btn green" type="button" onclick="pushLocalToSupabase()">Sync Local Data to Supabase</button>
   <span class="muted small" id="sbStatusText"></span>
-</div></div><div class="panel"><h2>Company information · invoice branding</h2><form id="settingsForm"><div class="fields"><div class="field"><label>Business name</label><input id="companyName" required=""/></div><div class="field"><label>Phone</label><input id="companyPhone"/></div><div class="field"><label>Email</label><input id="companyEmail" type="email"/></div><div class="field wide"><label>Business address</label><input id="companyAddress"/></div><div class="field wide"><label>Invoice terms / footer</label><textarea id="companyTerms" rows="3"></textarea></div><div class="field wide"><label>Company logo (PNG / JPG / WebP, maximum 1 MB)</label><input accept="image/png,image/jpeg,image/webp" id="logoInput" type="file"/><div id="logoPreview"></div><button class="btn tiny" onclick="removeLogo()" type="button">Remove logo</button></div></div><button class="btn primary" type="submit">Save company settings</button></form></div><div class="panel"><h2>Data protection &amp; export</h2><div class="notice warn">This edition saves to a local SQLite database, not browser storage. Keep the program folder and backup files safe. Use Download full backup (JSON) to make a portable copy; copy it to a separate drive regularly.</div><div class="toolbar"><button class="btn green" onclick="backup()">Download full backup (JSON)</button><button class="btn" onclick="document.getElementById('restoreFile').click()">Restore backup</button><input accept=".json,application/json" class="hidden" id="restoreFile" onchange="restore(event)" type="file"/><button class="btn" onclick="exportCSV('orders')">Export orders CSV</button><button class="btn" onclick="exportCSV('payments')">Export payments CSV</button><button class="btn" onclick="exportCSV('parties')">Export parties CSV</button><button class="btn" onclick="exportCSV('vendors')">Export vendors CSV</button><button class="btn" onclick="exportCSV('purchase')">Export purchase bills CSV</button><button class="btn" onclick="exportCSV('outgoing')">Export payments out CSV</button></div><p class="muted small">Restoring a backup replaces current records. CSV files can be opened in Excel; the JSON backup preserves account records, costs and expenses, but not document files. Copy the entire application folder to back up attachments.</p></div></section>
+</div></div><div class="panel"><h2>Company information · invoice branding</h2><form id="settingsForm"><div class="fields"><div class="field"><label>Business name</label><input id="companyName" required=""/></div><div class="field"><label>Phone</label><input id="companyPhone"/></div><div class="field"><label>Email</label><input id="companyEmail" type="email"/></div><div class="field wide"><label>Business address</label><input id="companyAddress"/></div><div class="field wide"><label>Invoice terms / footer</label><textarea id="companyTerms" rows="3"></textarea></div><div class="field wide"><label>Company logo (PNG / JPG / WebP, maximum 1 MB)</label><input accept="image/png,image/jpeg,image/webp" id="logoInput" type="file"/><div id="logoPreview"></div><button class="btn tiny" onclick="removeLogo()" type="button">Remove logo</button></div></div><button class="btn primary" type="submit">Save company settings</button></form></div><div class="panel"><h2>Data protection &amp; export</h2><div class="notice warn">This edition saves to a local SQLite database, not browser storage. Keep the program folder and backup files safe. Use Download full backup (JSON) to make a portable copy; copy it to a separate drive regularly.</div><div class="toolbar"><button class="btn green" onclick="backup()">Download full backup (JSON)</button><button class="btn" onclick="document.getElementById('restoreFile').click()">Restore backup</button><input accept=".json,application/json" class="hidden" id="restoreFile" onchange="restore(event)" type="file"/><button class="btn" onclick="exportCSV('orders')">Export orders CSV</button><button class="btn" onclick="exportCSV('payments')">Export payments CSV</button><button class="btn" onclick="exportCSV('parties')">Export parties CSV</button><button class="btn" onclick="exportCSV('vendors')">Export vendors CSV</button><button class="btn" onclick="exportCSV('purchase')">Export purchase bills CSV</button><button class="btn" onclick="exportCSV('outgoing')">Export payments out CSV</button><button class="btn danger" type="button" onclick="clearAllStoreData()">Reset &amp; clear store data</button></div><p class="muted small">Restoring a backup replaces current records. CSV files can be opened in Excel; the JSON backup preserves account records, costs and expenses, but not document files. Copy the entire application folder to back up attachments.</p></div></section>
 </main></div><dialog class="dialog" id="partyDialog"><header><h2 id="partyDialogTitle">Add party</h2><button class="btn tiny" onclick="closeDialog('partyDialog')">✕</button></header><form id="partyForm"><input id="pId" type="hidden"/><div class="fields"><div class="field"><label>Party / institution name *</label><input id="pName" maxlength="150" required=""/></div><div class="field"><label>Contact person</label><input id="pContact"/></div><div class="field"><label>Phone / WhatsApp</label><input id="pPhone" type="tel"/></div><div class="field"><label>City</label><input id="pCity"/></div><div class="field"><label>Email</label><input id="pEmail" type="email"/></div><div class="field wide"><label>Address</label><textarea id="pAddress" rows="2"></textarea></div><div class="field wide"><label>Notes</label><textarea id="pNotes" rows="2"></textarea></div></div><footer><button class="btn" onclick="closeDialog('partyDialog')" type="button">Cancel</button><button class="btn primary">Save party</button></footer></form></dialog>
 <dialog class="dialog" id="orderDialog"><header><h2 id="orderDialogTitle">New order</h2><button class="btn tiny" onclick="closeDialog('orderDialog')">✕</button></header><form id="orderForm"><input id="oId" type="hidden"/><div class="fields"><div class="field"><label>Party *</label><select id="oParty" required=""></select></div><div class="field"><label>Order date *</label><input id="oDate" required="" type="date"/></div><div class="field"><label>Order status</label><select id="oStatus"><option>Pending</option><option>In Progress</option><option>Completed</option><option>Delivered</option></select></div><div class="field"><label>Reference / PO number</label><input id="oRef"/></div><div class="field"><label>Delivery date (optional)</label><input id="oDelivery" type="date"/></div><div class="field"><label>Discount (PKR)</label><input id="oDiscount" min="0" oninput="calcEditor()" step="0.01" type="number" value="0"/></div></div><h3>Fabric / order items</h3><div class="scroll"><table class="line-table"><thead><tr><th>Fabric / item *</th><th>Color / size</th><th>Unit</th><th>Quantity *</th><th>Rate *</th><th class="num">Amount</th><th></th></tr></thead><tbody id="lineRows"></tbody></table></div><button class="btn tiny" onclick="addLine()" type="button">+ Add item</button><div class="totalstrip"><span>Subtotal <b id="editorSubtotal">PKR 105,000.00</b></span><span>Net total <b id="editorTotal">PKR 105,000.00</b></span></div><div class="field" style="margin-top:14px"><label>Order notes</label><textarea id="oNotes" rows="2"></textarea></div><footer><button class="btn" onclick="closeDialog('orderDialog')" type="button">Cancel</button><button class="btn primary">Save order</button></footer></form></dialog>
 <dialog class="dialog" id="paymentDialog" style="max-width:650px"><header><h2 id="paymentDialogTitle">Receive payment</h2><button class="btn tiny" onclick="closeDialog('paymentDialog')">✕</button></header><form id="paymentForm"><input id="payId" type="hidden"/><div class="fields"><div class="field"><label>Party *</label><select id="payParty" required=""></select></div><div class="field"><label>Payment date *</label><input id="payDate" required="" type="date"/></div><div class="field"><label>Amount (PKR) *</label><input id="payAmount" min="0.01" required="" step="0.01" type="number"/></div><div class="field"><label>Method</label><select id="payMethod"><option>Cash</option><option>Bank Transfer</option><option>Cheque</option><option>Online / Wallet</option><option>Other</option></select></div><div class="field"><label>Reference</label><input id="payRef"/></div><div class="field wide"><label>Notes</label><textarea id="payNotes" rows="2"></textarea></div></div><footer><button class="btn" onclick="closeDialog('paymentDialog')" type="button">Cancel</button><button class="btn green">Save payment</button></footer></form></dialog><dialog class="dialog" id="vendorDialog" style="max-width:720px"><header><h2 id="vendorDialogTitle">Edit vendor</h2><button class="btn tiny" onclick="closeDialog('vendorDialog')">✕</button></header><form id="vendorForm"><input id="vId" type="hidden"/><div class="fields"><div class="field"><label>Vendor / company name *</label><input id="vName" maxlength="150" required=""/></div><div class="field"><label>Contact person</label><input id="vContact"/></div><div class="field"><label>Phone / WhatsApp</label><input id="vPhone" type="tel"/></div><div class="field"><label>City</label><input id="vCity"/></div><div class="field"><label>Email</label><input id="vEmail" type="email"/></div><div class="field wide"><label>Bank / account or payment details (optional)</label><input id="vBank"/></div><div class="field wide"><label>Address</label><textarea id="vAddress" rows="2"></textarea></div><div class="field wide"><label>Notes</label><textarea id="vNotes" rows="2"></textarea></div></div><footer><button class="btn" onclick="closeDialog('vendorDialog')" type="button">Cancel</button><button class="btn primary">Save vendor</button></footer></form></dialog>
@@ -404,6 +409,42 @@ function removeLogo(){db.settings.logo='';$('logoInput').value='';$('logoPreview
 function download(name,content,mime){let blob=new Blob([content],{type:mime}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function backup(){download('FabricPro_Backup_'+today()+'.json',JSON.stringify(db,null,2),'application/json');toast('Backup download started')}
 function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);validate(d);if(confirm('Replace all current records with this backup? Export your existing backup first if needed.')){db=d;save();refresh();toast('Backup restored')}}catch(err){alert('Cannot restore: '+err.message)}e.target.value=''};r.onerror=()=>{alert('Could not read backup.');e.target.value=''};r.readAsText(f)}
+async function clearAllStoreData(){
+  if(!confirm('WARNING: This will permanently delete ALL parties, orders, payments, vendors, bills, expenses, online orders, and documents to make the store completely fresh. Download a JSON backup first if needed. Continue?'))return;
+  if(!confirm('Final confirmation: type-check done — erase EVERYTHING now?'))return;
+  try{
+    const fresh=blank();
+    fresh.settings.name=db?.settings?.name||'Your Fabric Company';
+    fresh.settings.logo=db?.settings?.logo||'';
+    db=fresh;
+    revision=1;
+    localStorage.setItem(LS_STATE_KEY,JSON.stringify(db));
+    localStorage.setItem(LS_REV_KEY,'1');
+    localStorage.removeItem(LS_ORDERS_KEY);
+    localStorage.removeItem(LS_DOCS_KEY);
+    localStorage.removeItem(LS_CUST_USERS_KEY);
+    docList=[];
+    inboxRows=[];
+    if(sbClient){
+      const e1=(await sbClient.from('app_state').upsert({id:1,revision:1,payload:db,updated_at:new Date().toISOString()})).error;
+      if(e1)throw e1;
+      const e2=(await sbClient.from('online_orders').delete().neq('id','')).error;
+      if(e2)throw e2;
+      const e3=(await sbClient.from('documents').delete().neq('id','')).error;
+      if(e3)throw e3;
+      const e4=(await sbClient.from('customer_users').delete().neq('username','')).error;
+      if(e4)throw e4;
+    }
+    storageOK=true;
+    refresh();
+    await loadInbox();
+    await loadAccounts();
+    await loadDocuments();
+    toast('Store cleared — completely fresh!');
+  }catch(err){
+    alert('Could not clear cloud data completely: '+err.message);
+  }
+}
 function exportCSV(type){let data;if(['vendors','purchase','outgoing'].includes(type))data=vendorCSV(type);else if(type==='parties')data=[['Party ID','Name','Contact','Phone','City','Email','Address','Orders','Sales PKR','Received PKR','Balance PKR'],...db.parties.map(p=>{let a=account(p.id);return [p.id,p.name,p.contact,p.phone,p.city,p.email,p.address,a.orders.length,a.sales,a.paid,a.balance]})];else if(type==='orders')data=[['Order ID','Party ID','Party','Date','Status','PO','Item','Color/Size','Unit','Quantity','Rate PKR','Line amount PKR','Order discount (first row)','Order total (first row)'],...db.orders.flatMap(o=>o.items.map((i,n)=>[o.id,o.partyId,partyName(o.partyId),o.date,o.status,o.ref,i.desc,i.variant,i.unit,i.qty,i.rate,itemTotal(i),n===0?o.discount:'',n===0?total(o):'']))];else data=[['Receipt ID','Party ID','Party','Date','Method','Reference','Amount PKR','Notes'],...db.payments.map(p=>[p.id,p.partyId,partyName(p.partyId),p.date,p.method,p.ref,p.amount,p.notes])];let csv=data.map(r=>r.map(v=>{let s=String(v??'');if(typeof v==='string'&&/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}).join(',')).join('\r\n');download('FabricPro_'+type+'_'+today()+'.csv','\ufeff'+csv,'text/csv;charset=utf-8');}
 function validateVendors(d){
   const keys=['vendors','purchases','outgoing'];
@@ -1193,5 +1234,14 @@ window.addEventListener('storage', e => {
     }
   }, 15000);
 })();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch((err) => {
+      console.warn("SW register skipped:", err);
+    });
+  });
+}
 </script>
 </body></html>
