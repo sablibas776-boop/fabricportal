@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+
+<!-- saved from url=(0064)file:///C:/Users/DELL/Downloads/Fabric%20Business%20Manager.html -->
+<html lang="en"><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Fabric Business Manager</title><style>
+:root{--blue:#144b86;--nav:#102e50;--green:#13845d;--red:#c64755;--ink:#17334d;--muted:#687b8d;--line:#dce6ef;--bg:#f3f7fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px 'Segoe UI',Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.shell{display:grid;grid-template-columns:236px 1fr;min-height:100vh}.side{background:var(--nav);color:white;padding:26px 16px;position:sticky;top:0;height:100vh}.brand{display:flex;align-items:center;gap:12px;margin:0 8px 35px}.mark{background:#20a779;color:white;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;font-weight:800;font-size:21px}.brand b{display:block;font-size:17px}.brand small{color:#aec6df;font-size:11px}.nav{display:block;width:100%;text-align:left;border:0;background:transparent;color:#c9d9e9;padding:13px 12px;border-radius:8px;margin:5px 0;font-weight:600}.nav.active,.nav:hover{background:#23537f;color:#fff}.nav span{display:inline-block;width:28px}.sidefooter{position:absolute;bottom:24px;left:24px;right:20px;color:#9bb6d1;font-size:12px;line-height:1.6}.main{min-width:0;padding:28px 34px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}.eyebrow{font-size:11px;letter-spacing:1.7px;text-transform:uppercase;color:var(--green);font-weight:800}h1{font-size:29px;letter-spacing:-.7px;margin:5px 0 4px}h2{font-size:17px;margin:0 0 15px}h3{font-size:14px;margin:0 0 10px}.sub,.muted{color:var(--muted)}.small{font-size:12px}.pill{background:#e5f5ec;color:#167451;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}.kpi,.panel{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 13px #12395a07}.kpi{padding:19px 16px;border-top:3px solid var(--blue)}.kpi.green{border-top-color:var(--green)}.kpi.red{border-top-color:var(--red)}.kpi label{color:var(--muted);font-size:12px;font-weight:600}.kpi strong{display:block;font-size:clamp(18px,2.1vw,28px);margin:9px 0 4px;overflow-wrap:anywhere;letter-spacing:-.6px}.panel{padding:20px;margin-bottom:18px}.twocol{display:grid;grid-template-columns:1.05fr 1fr;gap:18px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.toolbar h2{margin:0 auto 0 0}.btn{border:1px solid var(--line);background:white;color:var(--blue);padding:10px 14px;border-radius:8px;font-weight:700;white-space:nowrap}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn.green{background:var(--green);color:white;border-color:var(--green)}.btn.danger{color:var(--red)}.btn.tiny{padding:6px 9px;font-size:12px}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:14px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label{font-size:12px;font-weight:700;color:#4f6479}.field.wide{grid-column:1/-1}input,select,textarea{min-width:0;border:1px solid #cddbe7;border-radius:7px;padding:10px;background:white;color:var(--ink);width:100%}input:focus,select:focus,textarea:focus{outline:2px solid #87b9e4;outline-offset:0}textarea{resize:vertical}.search{width:240px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th{background:#edf4fa;color:#45607a;font-size:11px;text-transform:uppercase;letter-spacing:.35px;text-align:left;padding:11px 10px;white-space:nowrap}td{border-bottom:1px solid #e8eef4;padding:12px 10px;vertical-align:middle}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr:last-child td{border-bottom:none}.empty{padding:27px 10px;text-align:center;color:var(--muted)}.actions{display:flex;gap:6px;justify-content:flex-end}.status{font-size:11px;font-weight:700;border-radius:5px;padding:5px 8px;background:#e8f1fa;color:var(--blue);white-space:nowrap}.status.good{background:#e2f4e9;color:var(--green)}.status.bad{background:#fbe9ea;color:var(--red)}.barrow{display:grid;grid-template-columns:65px 1fr 105px;gap:10px;align-items:center;margin:12px 0;font-size:12px}.track{height:12px;background:#e9f0f7;border-radius:8px;overflow:hidden}.bar{height:100%;background:linear-gradient(90deg,#2266a8,#2a9d88);border-radius:8px}.notice{padding:13px 15px;border-left:3px solid var(--green);background:#eaf6ef;border-radius:4px;margin:12px 0;color:#245a47}.notice.warn{background:#fff2ef;border-color:var(--red);color:#893b43}.dialog{border:0;border-radius:14px;padding:0;width:min(860px,95vw);max-height:92vh;color:var(--ink);box-shadow:0 15px 80px #102e5050}.dialog::backdrop{background:#102e5077}.dialog header{padding:20px 24px;background:#eff5fb;display:flex;justify-content:space-between;align-items:center}.dialog header h2{margin:0}.dialog form{padding:22px}.dialog footer{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}.line-table input,.line-table select{padding:8px;min-width:78px}.line-table input.desc{min-width:150px}.line-table td{padding:6px}.totalstrip{display:flex;gap:20px;justify-content:flex-end;align-items:center;background:#eef6f3;padding:14px;border-radius:8px;margin-top:14px}.toast{position:fixed;bottom:22px;right:25px;padding:13px 18px;color:#fff;background:#143d62;border-radius:8px;z-index:100;box-shadow:0 5px 20px #0002;max-width:90vw}.hidden{display:none!important}.invoice{max-width:850px;margin:0 auto;background:white;border:1px solid var(--line);padding:36px 38px;color:#17334d}.invhead{display:flex;justify-content:space-between;gap:20px;border-bottom:4px solid var(--green);padding-bottom:20px}.invcompany{font-size:24px;font-weight:800;overflow-wrap:anywhere}.invtitle{font-size:30px;font-weight:800;color:var(--blue);text-align:right;letter-spacing:1px}.invmeta{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}.invmeta>div{background:#f2f6fb;padding:15px;border-radius:6px;overflow-wrap:anywhere}.invoice th{background:#174e85;color:white}.invoice td{overflow-wrap:anywhere}.invtotal{margin:20px 0 25px auto;max-width:350px}.invtotal>div{display:flex;justify-content:space-between;gap:12px;padding:9px 12px;border-bottom:1px solid var(--line)}.invtotal .due{background:#e4f4eb;color:#126747;font-weight:800;font-size:17px}.invtotal .due.owed{color:#a52e3e;background:#fcecef}.invfoot{border-top:1px solid var(--line);padding-top:18px;color:#65798c;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}.invsign{display:flex;justify-content:space-between;margin:45px 0 14px;color:#536b81;font-size:12px}.right{text-align:right}.redtext{color:var(--red)}.greentext{color:var(--green)}.logoimg{max-width:92px;max-height:72px;object-fit:contain;display:block;margin-bottom:8px}.notes{white-space:pre-wrap;overflow-wrap:anywhere}.linklike{border:0;background:none;color:var(--blue);font-weight:700;padding:0;text-align:left}.linklike:hover{text-decoration:underline}@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.twocol{grid-template-columns:1fr}.main{padding:22px}.shell{grid-template-columns:200px 1fr}}@media(max-width:650px){.shell{display:block}.side{height:auto;position:static;padding:12px}.brand{margin:0 0 10px}.side nav{display:flex;overflow:auto}.nav{width:auto;white-space:nowrap;padding:9px}.nav span{display:none}.sidefooter{display:none}.main{padding:14px}.top{align-items:flex-start}.top .pill{display:none}.grid{gap:8px}.kpi{padding:12px}.panel{padding:12px}.fields{grid-template-columns:1fr 1fr}.invoice{padding:18px}.invmeta{grid-template-columns:1fr}.invtitle{font-size:20px}.invcompany{font-size:19px}.search{width:100%}}@page{size:A4;margin:12mm}@media print{body{background:white;font-size:11px}.side,.top,.no-print,.dialog,.toast{display:none!important}.shell,.main{display:block;padding:0;margin:0}.page{display:none!important}#page-invoice{display:block!important}.invoice{border:0;padding:0;max-width:none;width:100%;margin:0;box-shadow:none}.invoice table{font-size:10px}.invoice th,.invoice td{padding:7px 5px}.invoice .scroll{overflow:visible}thead{display:table-header-group}tr,.invtotal,.invmeta,.invhead,.invsign{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.side{overflow-y:auto}.sidefooter{position:static;margin:28px 8px 0}.nav{padding:10px 12px;margin:3px 0}.brand{margin-bottom:22px}@media(max-width:650px){.side{overflow:visible}.sidefooter{display:none}.brand{margin-bottom:10px}}@media print{body.vendor-print #page-invoice{display:none!important}body.vendor-print #page-vendorledger{display:block!important}body.vendor-print #vendorStatement .invoice{display:block!important}}
+</style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<style>
+/* === MERGED VIEWS (EXACT ORIGINAL DESIGNS) & TOP BELL === */
+.fp-view-hidden{display:none!important}
+.top-right-tools{display:flex;align-items:center;gap:10px}
+.bell-btn{position:relative;background:white;border:1px solid var(--line);color:var(--ink);width:40px;height:40px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 3px 10px #12395a0d;transition:transform .15s,border-color .15s}
+.bell-btn:hover{border-color:var(--blue);transform:translateY(-1px)}
+.bell-badge{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(198,71,85,.45)}
+.bell-badge.zero{display:none}
+@keyframes bellPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.bell-badge.has-new{animation:bellPulse 1.8s infinite}
+.share-link-box{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.share-link-box input{flex:1;min-width:220px;background:#f7fafd;font-family:Consolas,monospace;font-size:13px}
+
+/* Exact login.html design scoped to #fp-login-view */
+#fp-login-view{background:#eef4fa;color:#163553;font:16px 'Segoe UI',Arial,sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;padding:16px}
+#fp-login-view main{background:white;border:1px solid #dce6ef;border-radius:16px;padding:32px;width:min(350px,88vw);box-shadow:0 12px 50px #1232}
+#fp-login-view h1{font-size:28px;margin:8px 0 6px;letter-spacing:0}
+#fp-login-view p{margin:0 0 8px}
+#fp-login-view label{display:block;margin:16px 0 5px;font-size:15px;color:#163553;font-weight:400}
+#fp-login-view input,#fp-login-view button{box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd9e6;border-radius:8px;font:inherit}
+#fp-login-view button{background:#144b86;color:white;margin-top:18px;cursor:pointer;border:1px solid #144b86}
+#fp-login-view small{color:#697a8e}
+#fp-login-view #loginMessage{color:#a22;margin-top:12px;font-size:14px}
+
+/* Exact portal.html design scoped to #fp-order-view */
+#fp-order-view{margin:0;background:#f2f6fa;color:#17334d;font:15px 'Segoe UI',Arial,sans-serif;min-height:100vh}
+#fp-order-view header{background:#102e50;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
+#fp-order-view main{max-width:900px;margin:auto;padding:16px}
+#fp-order-view h1{font-size:28px;margin:16px 0 12px}
+#fp-order-view h2{font-size:20px;margin:0 0 12px}
+#fp-order-view section{background:white;border:1px solid #dce6ef;border-radius:12px;padding:20px;margin:12px 0}
+#fp-order-view input,#fp-order-view textarea,#fp-order-view button{font:inherit;border:1px solid #cbd9e6;border-radius:7px;padding:10px;min-width:0}
+#fp-order-view input,#fp-order-view textarea{width:100%}
+#fp-order-view button{cursor:pointer;background:#144b86;color:white}
+#fp-order-view button.secondary{background:white;color:#144b86}
+#fp-order-view .line{display:grid;grid-template-columns:2fr 1.3fr .8fr auto;gap:8px;margin:8px 0}
+#fp-order-view .cust-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+#fp-order-view label{display:block;margin:12px 0 5px;color:#17334d;font-weight:500}
+#fp-order-view small{color:#668}
+#fp-order-view article{border-top:1px solid #dde7ef;padding:12px 0;overflow-wrap:anywhere}
+#fp-order-view .error{color:#a22}
+#fp-order-view .ok-msg{color:#13845d;font-weight:600;margin-top:8px}
+@media(max-width:600px){#fp-order-view .line{grid-template-columns:1fr 1fr}#fp-order-view .line .desc{grid-column:1/-1}#fp-order-view .cust-grid{grid-template-columns:1fr}}
+</style>
+</head><body class="">
+<div id="fp-login-view" class="fp-view-hidden">
+  <main>
+    <small>FABRIC PRO · BUSINESS PORTAL</small>
+    <h1>Sign in</h1>
+    <p>Admin access</p>
+    <form id="fpLoginForm">
+      <label for="fpLoginU">Username</label>
+      <input id="fpLoginU" autocomplete="username" required placeholder="admin">
+      <label for="fpLoginP">Password</label>
+      <input id="fpLoginP" type="password" autocomplete="current-password" required placeholder="Password">
+      <button type="submit">Sign in</button>
+    </form>
+    <p id="loginMessage" role="alert"></p>
+  </main>
+</div>
+
+<div id="fp-order-view" class="fp-view-hidden">
+  <header>
+    <div><b>FABRIC PRO</b><div>Online Order Form</div></div>
+    <small style="color:#cfe0f2">Client Order Portal</small>
+  </header>
+  <main>
+    <h1 id="coBrandName">Place Your Order</h1>
+    <section>
+      <h2>New order</h2>
+      <p>Enter your details, item, size / colour and quantity. Your supplier will confirm the price.</p>
+      <form id="coForm">
+        <div class="cust-grid">
+          <div><label for="coName">Your Name / Business *</label><input id="coName" required maxlength="120" placeholder="e.g. Al-Noor Fabrics"></div>
+          <div><label for="coPhone">Phone / WhatsApp *</label><input id="coPhone" required maxlength="40" placeholder="e.g. 0300-1234567"></div>
+          <div><label for="coCity">City / Address (optional)</label><input id="coCity" maxlength="160" placeholder="e.g. Faisalabad"></div>
+        </div>
+        <label>Order Items *</label>
+        <div id="coLines"></div>
+        <button type="button" class="secondary" id="coAdd">+ Add item</button>
+        <label for="coDelivery">Requested delivery date (optional)</label>
+        <input id="coDelivery" type="date">
+        <label for="coNotes">Instructions</label>
+        <textarea id="coNotes" maxlength="2000" rows="3" placeholder="Any colour, fabric quality, or delivery instructions..."></textarea>
+        <p><button id="coSubmit" type="submit">Submit order</button></p>
+        <div id="coMsg" role="status"></div>
+      </form>
+    </section>
+    <section>
+      <h2>My submitted orders</h2>
+      <button type="button" class="secondary" id="coRefresh">Refresh</button>
+      <div id="coHistory"></div>
+    </section>
+  </main>
+</div>
+
+<div id="fp-admin-view" class="fp-view-hidden">
+<div class="shell"><aside class="side"><div class="brand"><div class="mark">F</div><div><b>FABRIC PRO</b><small>BUSINESS MANAGER</small></div></div><nav id="nav"><button class="nav" data-page="portaladmin"><span>↳</span>Online Orders <b id="inboxCount"></b></button><button class="nav" data-page="dashboard"><span>▦</span>Dashboard</button><button class="nav" data-page="parties"><span>♙</span>Parties</button><button class="nav active" data-page="orders"><span>▤</span>Orders</button><button class="nav" data-page="payments"><span>◉</span>Payments In</button><button class="nav" data-page="vendors"><span>♟</span>Vendors / Suppliers</button><button class="nav" data-page="purchases"><span>▤</span>Purchase Bills</button><button class="nav" data-page="outgoing"><span>↗</span>Payments Out</button><button class="nav" data-page="vendorledger"><span>≡</span>Vendor Ledger</button><button class="nav" data-page="ledger"><span>≡</span>Party Ledger</button><button class="nav" data-page="invoice"><span>▧</span>Invoice Studio</button><button class="nav" data-page="profit"><span>▥</span>Profit &amp; Expenses</button><button class="nav" data-page="documents"><span>▣</span>Documents &amp; Receipts</button><button class="nav" data-page="settings"><span>⚙</span>Settings &amp; Backup</button></nav><button class="nav" onclick="signOut()">Sign out</button><div class="sidefooter">FABRIC PRO · Cloud &amp; Vercel Edition<br/><span id="syncModeBadge">Local / Supabase Sync</span></div></aside><main class="main"><header class="top"><div><div class="eyebrow">Business workspace</div><h1 id="pageTitle">Orders</h1><div class="sub" id="pageSub">Every repeat order stays linked to the same party.</div></div><div class="top-right-tools"><button type="button" class="bell-btn" id="topBellBtn" onclick="openOnlineOrdersFromBell()" title="Online Orders"><span>🔔</span><span class="bell-badge zero" id="topBellBadge">0</span></button><div class="pill" id="today">12 Dec 2026</div></div></header>
+<section class="page hidden" id="page-portaladmin"><div class="panel"><h2>Direct client order link</h2><p class="muted">Share this link with any client. They will ONLY see the order filling page and their submitted orders will appear right here and on the top notification bell.</p><div class="share-link-box"><input id="clientOrderLinkInput" readonly/><button class="btn primary" type="button" onclick="copyClientOrderLink()">Copy client link</button><button class="btn" type="button" onclick="window.open(document.getElementById('clientOrderLinkInput').value,'_blank')">Open order page</button></div></div><div class="panel"><h2>Customer portal accounts</h2><div class="toolbar"><select id="portalParty" style="max-width:320px"></select><button class="btn primary" onclick="issueAccount()">Create / reset login</button><button class="btn danger" onclick="disableAccount()">Disable login</button></div><p class="muted">Username is the party ID. A new password is shown once. Send privately to the customer. For this local pilot, use a separate browser profile to test the customer login.</p><div id="portalCredentials" class="notice hidden"></div><div id="portalAccounts"></div></div><div class="panel"><div class="toolbar"><h2>Incoming customer orders</h2><button class="btn" onclick="loadInbox()">Refresh</button></div><p class="muted">New requests are not counted as sales until you approve with selling prices.</p><div id="inboxList"></div></div></section><section class="page hidden" id="page-dashboard"><div class="notice no-print"><button class="btn primary" onclick="go('portaladmin')">Customer order inbox <b id="dashInboxCount"></b></button> <span id="dashInboxText">Checking for new orders…</span></div><div class="grid" id="kpis"></div><div class="panel"><div class="toolbar"><h2>Profit overview · all recorded dates</h2><button class="btn primary" onclick="go('profit')">Profit &amp; expenses</button></div><div class="grid" id="dashProfit"></div><p class="muted small">Estimated surplus is not final profit. Enter actual order costs and operating expenses to calculate delivered-order profit.</p></div><div class="toolbar"><button class="btn primary" onclick="editOrder()">+ New order</button><button class="btn green" onclick="editPayment()">+ Receive payment</button><button class="btn" onclick="editParty()">+ Add party</button><button class="btn primary" onclick="editVendorTx('purchase')">+ Purchase bill</button><button class="btn danger" onclick="editVendorTx('outgoing')">+ Pay vendor</button><span class="muted small" id="saveStatus">Database connection pending</span></div><div class="twocol"><div class="panel"><h2>Sales trend · last 6 months</h2><div id="trend"></div></div><div class="panel"><h2>Order status</h2><div id="statuses"></div></div></div><div class="panel"><div class="toolbar"><h2>Party-wise account summary</h2><button class="btn tiny" onclick="go('parties')">All parties</button></div><div class="scroll" id="dashParties"></div></div><div class="panel"><div class="toolbar"><h2>Vendor-wise account summary</h2><button class="btn tiny" onclick="go('vendors')">All vendors</button></div><div class="scroll" id="dashVendors"></div></div><div class="panel"><h2>Recent orders</h2><div class="scroll" id="recent"></div></div></section>
+<section class="page hidden" id="page-parties"><div class="panel"><div class="toolbar"><h2>Customer directory</h2><input class="search" id="partySearch" oninput="renderParties()" placeholder="Search party, contact, city"/><button class="btn primary" onclick="editParty()">+ Add party</button></div><div class="scroll" id="partyTable"></div></div></section>
+<section class="page" id="page-orders"><div class="panel"><div class="toolbar"><h2>All sales orders</h2><input class="search" id="orderSearch" oninput="renderOrders()" placeholder="Search order or party"/><select id="orderFilter" onchange="renderOrders()" style="width:auto"></select><button class="btn primary" onclick="editOrder()">+ New order</button></div><div class="scroll" id="orderTable"></div></div></section>
+<section class="page hidden" id="page-payments"><div class="panel"><div class="toolbar"><h2>Payment receipts</h2><select id="paymentFilter" onchange="renderPayments()" style="width:auto"></select><button class="btn green" onclick="editPayment()">+ Receive payment</button></div><div class="scroll" id="paymentTable"></div></div><div class="notice">Payments are credited to the selected party's overall account. Record advances here as well; they reduce the outstanding balance.</div></section>
+<section class="page hidden" id="page-vendors"><div class="panel"><div class="toolbar"><h2>Vendor directory</h2><input class="search" id="vendorSearch" oninput="renderVendors()" placeholder="Search vendor, phone, city"/><button class="btn primary" onclick="editVendor()">+ Add vendor</button></div><div class="scroll" id="vendorTable"></div></div><div class="notice">Vendors are separate from customers. Add a vendor, enter purchase bills or opening dues, and then record payments sent.</div></section>
+<section class="page hidden" id="page-purchases"><div class="panel"><div class="toolbar"><h2>Vendor purchase bills</h2><select id="purchaseFilter" onchange="renderVendorTx('purchase')" style="width:auto"></select><button class="btn primary" onclick="editVendorTx('purchase')">+ Purchase bill / opening due</button></div><div class="grid" id="purchaseSummary"></div><div class="scroll" id="purchaseTable"></div></div><div class="notice">Enter supplier invoices, services or an existing unpaid balance as an opening due. Each entry increases the amount payable to that vendor. Do not enter the same bill twice.</div></section>
+<section class="page hidden" id="page-outgoing"><div class="panel"><div class="toolbar"><h2>Payments sent to vendors</h2><select id="outgoingFilter" onchange="renderVendorTx('outgoing')" style="width:auto"></select><button class="btn danger" onclick="editVendorTx('outgoing')">+ Record vendor payment</button></div><div class="grid" id="outgoingSummary"></div><div class="scroll" id="outgoingTable"></div></div><div class="notice">Record payments already made (cash, bank transfer, cheque or wallet). Payments reduce vendor dues; excess payments are shown as advances. This is a record-keeping tool, not a bank transfer service.</div></section>
+<section class="page hidden" id="page-vendorledger"><div class="panel no-print"><div class="toolbar"><h2>Vendor account</h2><select id="vendorLedgerSelect" onchange="renderVendorLedger()" style="max-width:320px"></select><button class="btn" id="vendorPrint" onclick="window.print()">Print / Save PDF</button></div><div class="grid" id="vendorLedgerSummary"></div></div><div id="vendorStatement"></div></section>
+<section class="page hidden" id="page-ledger"><div class="panel"><div class="toolbar"><h2>Customer account</h2><select id="ledgerParty" onchange="renderLedger()" style="max-width:320px"></select><button class="btn" onclick="ledgerInvoice()">Open statement</button></div><div class="grid" id="ledgerSummary"></div><div class="scroll" id="ledgerTable"></div></div></section>
+<section class="page hidden" id="page-invoice"><div class="panel no-print"><div class="toolbar"><h2>Generate invoice / statement</h2><button class="btn green" id="printBtn" onclick="window.print()">Print / Save PDF</button></div><div class="fields"><div class="field"><label>Choose party</label><select id="invoiceParty" onchange="invoicePartyChanged()"></select></div><div class="field"><label>Choose billing scope</label><select id="invoiceOrder" onchange="renderInvoice()"></select></div><div class="field"><label>Issue date</label><input id="invoiceDate" onchange="renderInvoice()" type="date"/></div></div><div class="muted small">All orders = consolidated account statement including payments. A single order = individual sales invoice, without unallocated party payments.</div></div><div id="invoicePreview"></div></section>
+<section class="page hidden" id="page-profit"><div class="panel"><div class="toolbar"><h2>Profit &amp; loss report</h2><select id="profitPeriod" style="width:auto" onchange="renderProfit()"><option value="all">All time</option><option value="month">This month</option><option value="year">This year</option><option value="custom">Custom dates</option></select><input id="profitFrom" type="date" style="width:auto" onchange="renderProfit()"><input id="profitTo" type="date" style="width:auto" onchange="renderProfit()"></div><div class="grid" id="profitKPIs"></div><div class="notice" id="profitNote"></div></div><div class="panel"><h2>Actual order costs</h2><p class="muted small">Enter direct cost of the goods sold for each order (fabric, stitching, direct freight, etc.). Do not repeat these costs as operating expenses. Delivered sales are grouped by order date, not delivery date.</p><div class="scroll" id="costTable"></div></div><div class="panel"><h2>Operating expenses</h2><form id="expenseForm"><input type="hidden" id="expenseId"><div class="fields"><div class="field"><label>Date</label><input type="date" id="expenseDate" required></div><div class="field"><label>Category</label><select id="expenseCategory"><option>Transport</option><option>Salary</option><option>Rent</option><option>Utilities</option><option>Packing</option><option>Marketing</option><option>Other</option></select></div><div class="field"><label>Amount PKR</label><input type="number" min="0.01" step="0.01" id="expenseAmount" required></div><div class="field wide"><label>Description</label><input id="expenseNotes" required maxlength="300"></div></div><button class="btn primary">Save expense</button> <button class="btn" type="button" onclick="clearExpense()">Clear</button></form><p class="muted small">Only enter operating expenses not already included in order costs or vendor bills. Cash flow below assumes these expenses were paid.</p><div class="scroll" id="expenseTable"></div></div></section>
+<section class="page hidden" id="page-documents"><div class="panel"><h2>Upload bill, receipt or document</h2><form id="documentForm"><div class="fields"><div class="field"><label>Folder / category</label><select id="docCategory" required><option value="customer-orders">Customer Orders</option><option value="vendor-bills">Vendor Bills</option><option value="payment-receipts">Payment Receipts</option><option value="bank-transfers">Bank Transfers</option><option value="expense-receipts">Expense Receipts</option><option value="other">Other Documents</option></select></div><div class="field"><label>Related record (optional)</label><select id="docRecord"></select></div><div class="field"><label>Document date</label><input id="docDate" type="date" required></div><div class="field wide"><label>PDF, JPG, PNG or WebP — max 10 MB per file</label><input id="docFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" required></div><div class="field wide"><label>Notes / reference</label><input id="docNotes" maxlength="300"></div></div><button id="docUpload" class="btn primary">Upload &amp; save</button></form><div class="notice">Files are stored separately in the documents folder on this computer, not in the browser. Copy the entire program folder to a private backup drive. JSON backups do not include attachments.</div></div><div class="panel"><div class="toolbar"><h2>Document library</h2><select id="docFilter" style="width:auto" onchange="renderDocumentList()"><option value="">All folders</option><option value="customer-orders">Customer Orders</option><option value="vendor-bills">Vendor Bills</option><option value="payment-receipts">Payment Receipts</option><option value="bank-transfers">Bank Transfers</option><option value="expense-receipts">Expense Receipts</option><option value="other">Other Documents</option></select><input id="docSearch" class="search" placeholder="Search name, reference, notes" oninput="renderDocumentList()"><button class="btn" onclick="loadDocuments()">Refresh</button></div><div class="scroll" id="docTable"></div></div></section>
+<section class="page hidden" id="page-settings"><div class="panel"><h2>Supabase Cloud Sync &amp; Admin Login</h2>
+<p class="muted">Connect your Supabase project to sync business data, documents, and live client online orders across devices on Vercel.</p>
+<div class="fields">
+  <div class="field wide"><label>Supabase Project URL</label><input id="sbUrlInput" placeholder="https://xxxxxxxxxxxx.supabase.co"/></div>
+  <div class="field wide"><label>Supabase Anon Public Key</label><input id="sbKeyInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."/></div>
+  <div class="field"><label>Admin Username</label><input id="admUserInput" placeholder="admin"/></div>
+  <div class="field"><label>New Admin Password</label><input id="admPassInput" type="password" placeholder="Leave blank to keep current"/></div>
+</div>
+<div class="toolbar">
+  <button class="btn primary" type="button" onclick="saveCloudSettings()">Save &amp; Connect Supabase</button>
+  <button class="btn green" type="button" onclick="pushLocalToSupabase()">Sync Local Data to Supabase</button>
+  <span class="muted small" id="sbStatusText"></span>
+</div></div><div class="panel"><h2>Company information · invoice branding</h2><form id="settingsForm"><div class="fields"><div class="field"><label>Business name</label><input id="companyName" required=""/></div><div class="field"><label>Phone</label><input id="companyPhone"/></div><div class="field"><label>Email</label><input id="companyEmail" type="email"/></div><div class="field wide"><label>Business address</label><input id="companyAddress"/></div><div class="field wide"><label>Invoice terms / footer</label><textarea id="companyTerms" rows="3"></textarea></div><div class="field wide"><label>Company logo (PNG / JPG / WebP, maximum 1 MB)</label><input accept="image/png,image/jpeg,image/webp" id="logoInput" type="file"/><div id="logoPreview"></div><button class="btn tiny" onclick="removeLogo()" type="button">Remove logo</button></div></div><button class="btn primary" type="submit">Save company settings</button></form></div><div class="panel"><h2>Data protection &amp; export</h2><div class="notice warn">This edition saves to a local SQLite database, not browser storage. Keep the program folder and backup files safe. Use Download full backup (JSON) to make a portable copy; copy it to a separate drive regularly.</div><div class="toolbar"><button class="btn green" onclick="backup()">Download full backup (JSON)</button><button class="btn" onclick="document.getElementById('restoreFile').click()">Restore backup</button><input accept=".json,application/json" class="hidden" id="restoreFile" onchange="restore(event)" type="file"/><button class="btn" onclick="exportCSV('orders')">Export orders CSV</button><button class="btn" onclick="exportCSV('payments')">Export payments CSV</button><button class="btn" onclick="exportCSV('parties')">Export parties CSV</button><button class="btn" onclick="exportCSV('vendors')">Export vendors CSV</button><button class="btn" onclick="exportCSV('purchase')">Export purchase bills CSV</button><button class="btn" onclick="exportCSV('outgoing')">Export payments out CSV</button></div><p class="muted small">Restoring a backup replaces current records. CSV files can be opened in Excel; the JSON backup preserves account records, costs and expenses, but not document files. Copy the entire application folder to back up attachments.</p></div></section>
+</main></div><dialog class="dialog" id="partyDialog"><header><h2 id="partyDialogTitle">Add party</h2><button class="btn tiny" onclick="closeDialog('partyDialog')">✕</button></header><form id="partyForm"><input id="pId" type="hidden"/><div class="fields"><div class="field"><label>Party / institution name *</label><input id="pName" maxlength="150" required=""/></div><div class="field"><label>Contact person</label><input id="pContact"/></div><div class="field"><label>Phone / WhatsApp</label><input id="pPhone" type="tel"/></div><div class="field"><label>City</label><input id="pCity"/></div><div class="field"><label>Email</label><input id="pEmail" type="email"/></div><div class="field wide"><label>Address</label><textarea id="pAddress" rows="2"></textarea></div><div class="field wide"><label>Notes</label><textarea id="pNotes" rows="2"></textarea></div></div><footer><button class="btn" onclick="closeDialog('partyDialog')" type="button">Cancel</button><button class="btn primary">Save party</button></footer></form></dialog>
+<dialog class="dialog" id="orderDialog"><header><h2 id="orderDialogTitle">New order</h2><button class="btn tiny" onclick="closeDialog('orderDialog')">✕</button></header><form id="orderForm"><input id="oId" type="hidden"/><div class="fields"><div class="field"><label>Party *</label><select id="oParty" required=""></select></div><div class="field"><label>Order date *</label><input id="oDate" required="" type="date"/></div><div class="field"><label>Order status</label><select id="oStatus"><option>Pending</option><option>In Progress</option><option>Completed</option><option>Delivered</option></select></div><div class="field"><label>Reference / PO number</label><input id="oRef"/></div><div class="field"><label>Delivery date (optional)</label><input id="oDelivery" type="date"/></div><div class="field"><label>Discount (PKR)</label><input id="oDiscount" min="0" oninput="calcEditor()" step="0.01" type="number" value="0"/></div></div><h3>Fabric / order items</h3><div class="scroll"><table class="line-table"><thead><tr><th>Fabric / item *</th><th>Color / size</th><th>Unit</th><th>Quantity *</th><th>Rate *</th><th class="num">Amount</th><th></th></tr></thead><tbody id="lineRows"></tbody></table></div><button class="btn tiny" onclick="addLine()" type="button">+ Add item</button><div class="totalstrip"><span>Subtotal <b id="editorSubtotal">PKR 105,000.00</b></span><span>Net total <b id="editorTotal">PKR 105,000.00</b></span></div><div class="field" style="margin-top:14px"><label>Order notes</label><textarea id="oNotes" rows="2"></textarea></div><footer><button class="btn" onclick="closeDialog('orderDialog')" type="button">Cancel</button><button class="btn primary">Save order</button></footer></form></dialog>
+<dialog class="dialog" id="paymentDialog" style="max-width:650px"><header><h2 id="paymentDialogTitle">Receive payment</h2><button class="btn tiny" onclick="closeDialog('paymentDialog')">✕</button></header><form id="paymentForm"><input id="payId" type="hidden"/><div class="fields"><div class="field"><label>Party *</label><select id="payParty" required=""></select></div><div class="field"><label>Payment date *</label><input id="payDate" required="" type="date"/></div><div class="field"><label>Amount (PKR) *</label><input id="payAmount" min="0.01" required="" step="0.01" type="number"/></div><div class="field"><label>Method</label><select id="payMethod"><option>Cash</option><option>Bank Transfer</option><option>Cheque</option><option>Online / Wallet</option><option>Other</option></select></div><div class="field"><label>Reference</label><input id="payRef"/></div><div class="field wide"><label>Notes</label><textarea id="payNotes" rows="2"></textarea></div></div><footer><button class="btn" onclick="closeDialog('paymentDialog')" type="button">Cancel</button><button class="btn green">Save payment</button></footer></form></dialog><dialog class="dialog" id="vendorDialog" style="max-width:720px"><header><h2 id="vendorDialogTitle">Edit vendor</h2><button class="btn tiny" onclick="closeDialog('vendorDialog')">✕</button></header><form id="vendorForm"><input id="vId" type="hidden"/><div class="fields"><div class="field"><label>Vendor / company name *</label><input id="vName" maxlength="150" required=""/></div><div class="field"><label>Contact person</label><input id="vContact"/></div><div class="field"><label>Phone / WhatsApp</label><input id="vPhone" type="tel"/></div><div class="field"><label>City</label><input id="vCity"/></div><div class="field"><label>Email</label><input id="vEmail" type="email"/></div><div class="field wide"><label>Bank / account or payment details (optional)</label><input id="vBank"/></div><div class="field wide"><label>Address</label><textarea id="vAddress" rows="2"></textarea></div><div class="field wide"><label>Notes</label><textarea id="vNotes" rows="2"></textarea></div></div><footer><button class="btn" onclick="closeDialog('vendorDialog')" type="button">Cancel</button><button class="btn primary">Save vendor</button></footer></form></dialog>
+<dialog class="dialog" id="vendorTxDialog" style="max-width:700px"><header><h2 id="vendorTxTitle">Edit PUR-00005</h2><button class="btn tiny" onclick="closeDialog('vendorTxDialog')">✕</button></header><form id="vendorTxForm"><input id="vtId" type="hidden"/><input id="vtType" type="hidden"/><div class="fields"><div class="field"><label>Vendor *</label><select id="vtVendor" onchange="showVendorBalance()" required=""></select></div><div class="field"><label>Date *</label><input id="vtDate" required="" type="date"/></div><div class="field"><label>Amount (PKR) *</label><input id="vtAmount" min="0.01" oninput="showVendorBalance()" required="" step="0.01" type="number"/></div><div class="field" id="vtKindField"><label>Bill type</label><select id="vtKind"><option>Purchase</option><option>Service</option><option>Opening due</option><option>Other</option></select></div><div class="field hidden" id="vtMethodField"><label>Payment method</label><select id="vtMethod"><option>Cash</option><option>Bank Transfer</option><option>Cheque</option><option>Online / Wallet</option><option>Other</option></select></div><div class="field"><label>Bill / transaction reference</label><input id="vtRef"/></div><div class="field wide"><label>Description / notes</label><textarea id="vtNotes" placeholder="Fabric, stitching, printing, advance, etc." rows="3"></textarea></div></div><div class="notice" id="vtBalance"></div><footer><button class="btn" onclick="closeDialog('vendorTxDialog')" type="button">Cancel</button><button class="btn primary" id="vtSave">Save bill</button></footer></form></dialog><div class="toast hidden" id="toast" role="status">Order saved. Dashboard and ledger updated.</div>
+</div><!-- /#fp-admin-view -->
+<script>
+'use strict';
+const $=id=>document.getElementById(id), KEY='fabric_pro_business_v1';
+const blank=()=>({version:1,parties:[],orders:[],payments:[],vendors:[],purchases:[],outgoing:[],seq:{party:0,order:0,payment:0,vendor:0,purchase:0,outgoing:0},settings:{name:'Your Fabric Company',phone:'',email:'',address:'',terms:'Thank you for your business.',logo:''}});
+let db=blank(), storageOK=true, current='dashboard', toastTimer;
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=x=>Number(x)||0, round=x=>Math.round((x+Number.EPSILON)*100)/100, money=x=>new Intl.NumberFormat('en-PK',{minimumFractionDigits:2,maximumFractionDigits:2}).format(round(x)), pk=x=>'PKR '+money(x), qty=x=>new Intl.NumberFormat('en-PK',{maximumFractionDigits:4}).format(x);
+const today=()=>{let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const dateFmt=d=>d?new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'—';
+const idFor=(t,n)=>({party:'PTY',order:'ORD',payment:'PAY',vendor:'VND',purchase:'PUR',outgoing:'OUT'}[t])+'-'+String(n).padStart(5,'0');
+const party=id=>db.parties.find(p=>p.id===id), partyName=id=>party(id)?.name||'Unknown party';
+const itemTotal=i=>round(num(i.qty)*num(i.rate)), subtotal=o=>round(o.items.reduce((s,i)=>s+itemTotal(i),0)), total=o=>round(subtotal(o)-num(o.discount));
+const sum=(a,f)=>round(a.reduce((s,x)=>s+f(x),0));
+const account=id=>{let orders=db.orders.filter(o=>o.partyId===id),payments=db.payments.filter(p=>p.partyId===id),sales=sum(orders,total),paid=sum(payments,p=>num(p.amount));return {orders,payments,sales,paid,balance:round(sales-paid)}};
+const statusClass=s=>s==='Delivered'||s==='Completed'?'good':s==='Pending'?'bad':'';
+const status=s=>`<span class="status ${statusClass(s)}">${esc(s)}</span>`;
+const balanceText=n=>`<span class="${n>0?'redtext':n<0?'greentext':''}">${money(Math.abs(n))}${n<0?' CR':''}</span>`;
+function toast(s){$('toast').textContent=s;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),3500)}
+let revision=0, loaded=false;
+
+const LS_STATE_KEY = 'fabric_pro_state_v1';
+const LS_REV_KEY = 'fabric_pro_rev_v1';
+const LS_ORDERS_KEY = 'fabric_pro_online_orders_v1';
+const LS_DOCS_KEY = 'fabric_pro_docs_v1';
+const LS_CFG_KEY = 'fabric_pro_supabase_cfg_v1';
+const LS_SESS_KEY = 'fabric_pro_admin_session_v1';
+const LS_CLIENT_TOKEN_KEY = 'fabric_pro_client_token_v1';
+
+let sbClient = null;
+
+function getCloudConfig(){
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(LS_CFG_KEY) || '{}'); } catch(e){}
+  const base = window.FABRIC_PRO_CONFIG || {};
+  return {
+    url: (saved.url || base.SUPABASE_URL || '').trim(),
+    key: (saved.key || base.SUPABASE_ANON_KEY || '').trim(),
+    adminUser: (saved.adminUser || base.DEFAULT_ADMIN_USER || 'admin').trim().toLowerCase(),
+    adminPass: (saved.adminPass || base.DEFAULT_ADMIN_PASS || 'admin123')
+  };
+}
+
+function initSupabaseClient(){
+  const cfg = getCloudConfig();
+  if(cfg.url && cfg.key && window.supabase && typeof window.supabase.createClient === 'function'){
+    try {
+      sbClient = window.supabase.createClient(cfg.url, cfg.key);
+      if($('syncModeBadge')) $('syncModeBadge').textContent = 'Connected to Supabase Cloud';
+      return sbClient;
+    } catch(e){ console.error('Supabase init error:', e); }
+  }
+  sbClient = null;
+  if($('syncModeBadge')) $('syncModeBadge').textContent = 'Local Browser Storage (Configure Supabase in Settings)';
+  return null;
+}
+
+function loadDatabase(){
+  try {
+    const raw = localStorage.getItem(LS_STATE_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      validate(parsed);
+      db = parsed;
+      revision = Number(localStorage.getItem(LS_REV_KEY) || 1);
+    }
+    loaded = true;
+    storageOK = true;
+  } catch(e){
+    console.warn('Local state load issue:', e);
+    loaded = true;
+    storageOK = true;
+  }
+}
+
+async function hydrateFromCloudOrSeed(){
+  initSupabaseClient();
+  if(sbClient){
+    try {
+      const { data, error } = await sbClient.from('app_state').select('revision,payload').eq('id', 1).maybeSingle();
+      if(!error && data && data.payload){
+        validate(data.payload);
+        db = data.payload;
+        revision = data.revision || 1;
+        localStorage.setItem(LS_STATE_KEY, JSON.stringify(db));
+        localStorage.setItem(LS_REV_KEY, String(revision));
+        loaded = true; storageOK = true;
+        if($('saveStatus')) $('saveStatus').textContent = '✓ Synced with Supabase';
+        refresh();
+        return;
+      }
+    } catch(e){ console.warn('Supabase state read failed:', e); }
+  }
+  if(!localStorage.getItem(LS_STATE_KEY)){
+    try {
+      const res = await fetch('initial-data.json');
+      if(res.ok){
+        const seed = await res.json();
+        validate(seed);
+        db = seed;
+        revision = 1;
+        localStorage.setItem(LS_STATE_KEY, JSON.stringify(db));
+        localStorage.setItem(LS_REV_KEY, '1');
+        if(sbClient){
+          await sbClient.from('app_state').upsert({ id: 1, revision: 1, payload: db, updated_at: new Date().toISOString() });
+        }
+        refresh();
+      }
+    } catch(e){ console.warn('Initial seed fetch skipped:', e); }
+  }
+  if($('saveStatus')) $('saveStatus').textContent = sbClient ? '✓ Connected to Supabase' : '✓ Saved locally (Connect Supabase in Settings)';
+}
+
+function save(){
+  try {
+    if(!loaded) loaded = true;
+    validate(db);
+    revision = (revision || 0) + 1;
+    localStorage.setItem(LS_STATE_KEY, JSON.stringify(db));
+    localStorage.setItem(LS_REV_KEY, String(revision));
+    storageOK = true;
+    if($('saveStatus')) $('saveStatus').textContent = sbClient ? 'Syncing to Supabase…' : '✓ Saved locally';
+    if(sbClient){
+      sbClient.from('app_state').upsert({ id: 1, revision, payload: db, updated_at: new Date().toISOString() }).then(({ error }) => {
+        if(error){
+          console.error('Supabase save error:', error);
+          if($('saveStatus')) $('saveStatus').textContent = '⚠ Saved locally (Supabase sync error)';
+        } else {
+          if($('saveStatus')) $('saveStatus').textContent = '✓ Saved to Supabase Cloud';
+        }
+      });
+    }
+    return true;
+  } catch(e){
+    storageOK = false;
+    if($('saveStatus')) $('saveStatus').textContent = '⚠ Not saved — download backup';
+    alert('NOT SAVED. Export a JSON backup. ' + e.message);
+    throw e;
+  }
+}
+window.addEventListener('beforeunload',e=>{if(!storageOK){e.preventDefault();e.returnValue=''}});
+function validate(d){if(!d||d.version!==1||!Array.isArray(d.parties)||!Array.isArray(d.orders)||!Array.isArray(d.payments)||!d.settings||!d.seq)throw Error('Invalid backup structure');const ids=new Set();for(const p of d.parties){if(!/^PTY-\d+$/.test(p.id)||typeof p.name!=='string'||!p.name.trim()||ids.has(p.id))throw Error('Invalid party record');ids.add(p.id)}let validDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(new Date(s+'T12:00:00').getTime());const seen=new Set();for(const o of d.orders){if(!/^ORD-\d+$/.test(o.id)||seen.has(o.id)||!ids.has(o.partyId)||!validDate(o.date)||!Array.isArray(o.items)||!o.items.length||!['Pending','In Progress','Completed','Delivered'].includes(o.status)||!Number.isFinite(o.discount)||o.discount<0)throw Error('Invalid order record');seen.add(o.id);for(const i of o.items){if(typeof i.desc!=='string'||!i.desc.trim()||!Number.isFinite(i.qty)||i.qty<=0||!Number.isFinite(i.rate)||i.rate<0||!Number.isFinite(itemTotal(i)))throw Error('Invalid item record')}if(o.discount>subtotal(o))throw Error('Invalid discount')}for(const p of d.payments){if(!/^PAY-\d+$/.test(p.id)||seen.has(p.id)||!ids.has(p.partyId)||!validDate(p.date)||!Number.isFinite(p.amount)||p.amount<=0)throw Error('Invalid payment record');seen.add(p.id)}for(const [k,a] of [['party',d.parties],['order',d.orders],['payment',d.payments]]){if(!Number.isSafeInteger(d.seq[k])||d.seq[k]<Math.max(0,...a.map(x=>Number(x.id.split('-')[1]))))throw Error('Invalid sequence')}if(d.settings.logo&&!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(d.settings.logo))throw Error('Invalid logo');validateVendors(d);validateExtra(d);return true}
+const titles={portaladmin:['Online Orders','Customer logins and incoming order requests.'],profit:['Profit & Expenses','Sales, purchases, costs, expenses and cash flow.'],documents:['Documents & Receipts','Save supporting bills and receipts in organized folders.'],dashboard:['Dashboard','Your business performance at a glance.'],parties:['Parties','Manage customers, institutions and account balances.'],orders:['Orders','Every repeat order stays linked to the same party.'],payments:['Payments In','Track customer receipts, advances and outstanding balances.'],vendors:['Vendors / Suppliers','Manage supplier contact details and accounts.'],purchases:['Purchase Bills','Record vendor invoices and opening payable balances.'],outgoing:['Payments Out','Record money sent to vendors and track advances.'],vendorledger:['Vendor Ledger','Complete supplier history and running payable balance.'],ledger:['Party Ledger','Complete transaction history and running balance.'],invoice:['Invoice Studio','Professional invoices and consolidated statements.'],settings:['Settings & Backup','Customize your brand and protect your business data.']};
+function go(page){current=page;document.body.classList.toggle('vendor-print',page==='vendorledger');document.querySelectorAll('.page').forEach(x=>x.classList.toggle('hidden',x.id!=='page-'+page));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.page===page));$('pageTitle').textContent=titles[page][0];$('pageSub').textContent=titles[page][1];renderPage();window.scrollTo(0,0)}
+$('nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
+function options(id,all=false){let el=$(id),prev=el.value;el.innerHTML=`<option value="">${all?'All parties':'Select a party'}</option>`+db.parties.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value="${p.id}">${esc(p.name)} · ${p.id}</option>`).join('');if([...el.options].some(o=>o.value===prev))el.value=prev;}
+function refresh(){['orderFilter','paymentFilter'].forEach(x=>options(x,true));['ledgerParty','invoiceParty','oParty','payParty'].forEach(x=>options(x));vendorOptions('purchaseFilter',true);vendorOptions('outgoingFilter',true);vendorOptions('vendorLedgerSelect');vendorOptions('vtVendor');renderPage()}
+function renderPage(){if(current==='portaladmin'){options('portalParty');loadInbox();loadAccounts();}if(current==='profit')renderProfit();if(current==='documents'){documentOptions();loadDocuments();}if(current==='dashboard')renderDashboard();if(current==='parties')renderParties();if(current==='orders')renderOrders();if(current==='payments')renderPayments();if(current==='ledger')renderLedger();if(current==='invoice')invoicePartyChanged();if(current==='settings')renderSettings();if(current==='vendors')renderVendors();if(current==='purchases')renderVendorTx('purchase');if(current==='outgoing')renderVendorTx('outgoing');if(current==='vendorledger')renderVendorLedger()}
+function table(headers,rows){return `<table><thead><tr>${headers.map(h=>`<th class="${h.startsWith('#')?'num':''}">${esc(h.replace(/^#/,''))}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${headers.length}" class="empty">No records yet.</td></tr>`}</tbody></table>`}
+function kpi(label,value,sub='',cls=''){return `<div class="kpi ${cls}"><label>${esc(label)}</label><strong>${esc(value)}</strong><div class="muted small">${esc(sub)}</div></div>`}
+function td(v,cls=''){return `<td class="${cls}">${v}</td>`}const row=(...cells)=>'<tr>'+cells.join('')+'</tr>';const N=x=>td(money(x),'num');
+function ordered(a){return a.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id,undefined,{numeric:true}))}
+function renderDashboard(){let sales=sum(db.orders,total),paid=sum(db.payments,p=>p.amount),accounts=db.parties.map(p=>({...p,...account(p.id)})),due=sum(accounts,a=>Math.max(0,a.balance)),credit=sum(accounts,a=>Math.max(0,-a.balance));$('kpis').innerHTML=kpi('Total sales',pk(sales),'All recorded orders')+kpi('Payments received',pk(paid),'All receipts','green')+kpi('Outstanding receivables',pk(due),'Party balances above zero','red')+kpi('Active directory',String(db.parties.length),db.orders.length+' orders · '+db.payments.length+' receipts')+kpi('This month sales',pk(sum(db.orders.filter(o=>o.date.startsWith(today().slice(0,7))),total)),'Current calendar month')+kpi('Customer advances',pk(credit),'Credit balances','green')+kpi('Open orders',String(db.orders.filter(o=>['Pending','In Progress'].includes(o.status)).length),'Pending / in progress','red')+kpi('Delivered orders',String(db.orders.filter(o=>o.status==='Delivered').length),'All time','green');let d=new Date(),months=Array.from({length:6},(_,i)=>{let x=new Date(d.getFullYear(),d.getMonth()-5+i,1),key=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0');return {label:x.toLocaleDateString('en-GB',{month:'short',year:'2-digit'}),value:sum(db.orders.filter(o=>o.date.startsWith(key)),total)}}),max=Math.max(1,...months.map(m=>m.value));$('trend').innerHTML=months.map(m=>`<div class="barrow"><span>${m.label}</span><div class="track"><div class="bar" style="width:${m.value/max*100}%"></div></div><b class="right">${money(m.value)}</b></div>`).join('');$('statuses').innerHTML=['Pending','In Progress','Completed','Delivered'].map(s=>{let count=db.orders.filter(o=>o.status===s).length;return `<div class="barrow" style="grid-template-columns:95px 1fr 30px"><span>${status(s)}</span><div class="track"><div class="bar" style="width:${count/Math.max(1,db.orders.length)*100}%;background:${s==='Pending'?'#c64755':s==='Delivered'?'#13845d':'#397eb6'}"></div></div><b class="right">${count}</b></div>`}).join('');$('dashParties').innerHTML=table(['Party','Orders','#Sales','#Received','#Balance',''],accounts.sort((a,b)=>b.balance-a.balance).slice(0,15).map(a=>row(td(`<button class="linklike" onclick="openLedger('${a.id}')">${esc(a.name)}</button>`),td(a.orders.length),N(a.sales),N(a.paid),td(balanceText(a.balance),'num'),td(`<button class="btn tiny" onclick="openInvoice('${a.id}')">Bill</button>`))));$('recent').innerHTML=orderTable(ordered(db.orders).slice(0,8),false);renderVendorDashboard(paid);renderDashProfit();$('saveStatus').textContent=storageOK?'✓ Local storage ready':'⚠ Check storage / backup'}
+function renderParties(){let q=$('partySearch').value.toLowerCase();$('partyTable').innerHTML=table(['Party / ID','Contact','City','Orders','#Sales','#Received','#Balance','Actions'],db.parties.filter(p=>[p.name,p.phone,p.city,p.contact,p.id].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>{let a=account(p.id);return row(td(`<button class="linklike" onclick="openLedger('${p.id}')">${esc(p.name)}</button><div class="muted small">${p.id}</div>`),td(esc(p.contact||'')+'<div class="muted small">'+esc(p.phone||'')+'</div>'),td(esc(p.city||'—')),td(a.orders.length),N(a.sales),N(a.paid),td(balanceText(a.balance),'num'),td(`<div class="actions"><button class="btn tiny" onclick="editParty('${p.id}')">Edit</button><button class="btn tiny" onclick="openPartyPortal('${p.id}')">Portal login</button><button class="btn tiny" onclick="editOrder(null,'${p.id}')">Order</button><button class="btn tiny" onclick="openInvoice('${p.id}')">Bill</button><button class="btn tiny danger" onclick="deleteParty('${p.id}')">Delete</button></div>`))}))}
+function orderTable(os,edit=true){return table(['Order / date','Party','Items','Status','#Net total','Actions'],os.map(o=>row(td(`<b>${o.id}</b><div class="muted small">${dateFmt(o.date)}</div>`),td(esc(partyName(o.partyId))),td(o.items.map(i=>esc(i.desc)+' ('+qty(i.qty)+' '+esc(i.unit)+')').join('<br>')),td(status(o.status)),N(total(o)),td(`<div class="actions"><button class="btn tiny" onclick="openInvoice('${o.partyId}','${o.id}')">Invoice</button>${edit?`<button class="btn tiny" onclick="editOrder('${o.id}')">Edit</button><button class="btn tiny danger" onclick="deleteOrder('${o.id}')">Delete</button>`:''}</div>`))))}
+function renderOrders(){let q=$('orderSearch').value.toLowerCase(),f=$('orderFilter').value;$('orderTable').innerHTML=orderTable(ordered(db.orders.filter(o=>(!f||o.partyId===f)&&[o.id,partyName(o.partyId),o.ref,...o.items.map(i=>i.desc)].join(' ').toLowerCase().includes(q))))}
+function renderPayments(){let f=$('paymentFilter').value;$('paymentTable').innerHTML=table(['Receipt / date','Party','Method','Reference','#Amount','Actions'],ordered(db.payments.filter(p=>!f||p.partyId===f)).map(p=>row(td(`<b>${p.id}</b><div class="muted small">${dateFmt(p.date)}</div>`),td(esc(partyName(p.partyId))),td(esc(p.method)),td(esc(p.ref||'—')),N(p.amount),td(`<div class="actions"><button class="btn tiny" onclick="editPayment('${p.id}')">Edit</button><button class="btn tiny danger" onclick="deletePayment('${p.id}')">Delete</button></div>`))))}
+function openLedger(id){go('ledger');$('ledgerParty').value=id;renderLedger()}
+function renderLedger(){let id=$('ledgerParty').value;if(!id){$('ledgerSummary').innerHTML='';$('ledgerTable').innerHTML='<div class="empty">Select a party to view its account.</div>';return}let a=account(id);$('ledgerSummary').innerHTML=kpi('Total orders',String(a.orders.length))+kpi('Total billed',pk(a.sales))+kpi('Received',pk(a.paid),'','green')+kpi(a.balance<0?'Advance credit':'Outstanding',pk(Math.abs(a.balance)),'',a.balance>0?'red':'green');let tx=[...a.orders.map(o=>({date:o.date,id:o.id,desc:'Order · '+o.items.map(i=>i.desc).join(', '),debit:total(o),credit:0})),...a.payments.map(p=>({date:p.date,id:p.id,desc:'Receipt · '+p.method,debit:0,credit:p.amount}))].sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id,undefined,{numeric:true})),run=0;$('ledgerTable').innerHTML=table(['Date','Reference','Description','#Debit','#Credit','#Running balance'],tx.map(t=>{run=round(run+t.debit-t.credit);return row(td(dateFmt(t.date)),td(esc(t.id)),td(esc(t.desc)),N(t.debit),N(t.credit),td(balanceText(run),'num'))}))}
+function ledgerInvoice(){let id=$('ledgerParty').value;if(id)openInvoice(id);else toast('Select a party first.')}
+function closeDialog(id){$(id).close()}
+function editParty(id){let p=id?party(id):{};$('partyDialogTitle').textContent=id?'Edit party':'Add party';for(const [k,v] of Object.entries({pId:p.id,pName:p.name,pContact:p.contact,pPhone:p.phone,pCity:p.city,pEmail:p.email,pAddress:p.address,pNotes:p.notes}))$(k).value=v||'';$('partyDialog').showModal()}
+function val(id){return $(id).value.trim()}
+function upsert(list,obj){let i=list.findIndex(x=>x.id===obj.id);if(i<0)list.push(obj);else list[i]=obj}
+$('partyForm').onsubmit=e=>{e.preventDefault();let id=val('pId'),name=val('pName');if(!name)return;if(db.parties.some(p=>p.id!==id&&p.name.toLowerCase()===name.toLowerCase())&&!confirm('A party with this name already exists. Add another distinct party?'))return;upsert(db.parties,{id:id||idFor('party',++db.seq.party),name,contact:val('pContact'),phone:val('pPhone'),city:val('pCity'),email:val('pEmail'),address:val('pAddress'),notes:val('pNotes')});save();closeDialog('partyDialog');refresh();toast('Party saved')};
+function deleteParty(id){let a=account(id);if(a.orders.length||a.payments.length){alert('This party has transactions. Delete or reassign those records before deleting the party.');return}if(confirm('Delete '+partyName(id)+'?')){db.parties=db.parties.filter(p=>p.id!==id);save();refresh()}}
+function editOrder(id,partyId){if(!db.parties.length){toast('Add a party first.');editParty();return}let o=db.orders.find(o=>o.id===id)||{};$('orderDialogTitle').textContent=id?'Edit '+id:'New order';options('oParty');for(const [k,v] of Object.entries({oId:o.id,oParty:o.partyId||partyId||'',oDate:o.date||today(),oStatus:o.status||'Pending',oRef:o.ref,oDelivery:o.delivery,oDiscount:o.discount??0,oNotes:o.notes}))$(k).value=v??'';$('lineRows').innerHTML='';(o.items||[{}]).forEach(addLine);$('orderDialog').showModal();calcEditor()}
+function addLine(i={}){let tr=document.createElement('tr');tr.innerHTML=`<td><input class="desc" required placeholder="e.g. Cotton" value="${esc(i.desc||'')}"></td><td><input class="variant" placeholder="Navy / 36" value="${esc(i.variant||'')}"></td><td><select class="unit">${['Meter','Yard','Kg','Piece','Roll','Set','Dozen','Other'].map(u=>`<option${u===(i.unit||'Meter')?' selected':''}>${u}</option>`).join('')}</select></td><td><input class="quantity" required type="number" min="0.0001" step="0.0001" value="${esc(i.qty??'')}"></td><td><input class="rate" required type="number" min="0" step="0.01" value="${esc(i.rate??'')}"></td><td class="num lineAmount">0.00</td><td><button type="button" class="btn tiny danger" aria-label="Remove item">×</button></td>`;tr.addEventListener('input',calcEditor);tr.querySelector('button').onclick=()=>{if($('lineRows').children.length===1){toast('Keep at least one item.');return}tr.remove();calcEditor()};$('lineRows').append(tr);calcEditor()}
+function readLines(){return [...$('lineRows').children].map(tr=>({desc:tr.querySelector('.desc').value.trim(),variant:tr.querySelector('.variant').value.trim(),unit:tr.querySelector('.unit').value,qty:Number(tr.querySelector('.quantity').value),rate:Number(tr.querySelector('.rate').value)}))}
+function calcEditor(){let items=readLines();items.forEach((i,n)=>$('lineRows').children[n].querySelector('.lineAmount').textContent=money(itemTotal(i)));let sub=sum(items,itemTotal);$('editorSubtotal').textContent=pk(sub);$('editorTotal').textContent=pk(sub-num(val('oDiscount')))}
+$('orderForm').onsubmit=e=>{e.preventDefault();let items=readLines(),discount=Number(val('oDiscount')),id=val('oId');if(!party(val('oParty'))||items.some(i=>!i.desc||i.qty<=0||i.rate<0||!Number.isFinite(itemTotal(i)))||!Number.isFinite(discount)||discount<0||discount>sum(items,itemTotal)){alert('Check item details, quantity, rate and discount. Discount cannot exceed subtotal.');return}upsert(db.orders,{id:id||idFor('order',++db.seq.order),partyId:val('oParty'),date:val('oDate'),status:val('oStatus'),ref:val('oRef'),delivery:val('oDelivery'),discount:round(discount),notes:val('oNotes'),items});save();closeDialog('orderDialog');refresh();toast('Order saved. Dashboard and ledger updated.')};
+function deleteOrder(id){if(confirm('Delete order '+id+'? Party totals will be recalculated. Payments are not deleted.')){db.orders=db.orders.filter(o=>o.id!==id);if(db.orderCosts)delete db.orderCosts[id];save();refresh()}}
+function editPayment(id,partyId){if(!db.parties.length){toast('Add a party first.');editParty();return}let p=db.payments.find(p=>p.id===id)||{};options('payParty');$('paymentDialogTitle').textContent=id?'Edit '+id:'Receive payment';for(const [k,v] of Object.entries({payId:p.id,payParty:p.partyId||partyId||'',payDate:p.date||today(),payAmount:p.amount,payMethod:p.method||'Cash',payRef:p.ref,payNotes:p.notes}))$(k).value=v??'';$('paymentDialog').showModal()}
+$('paymentForm').onsubmit=e=>{e.preventDefault();let id=val('payId'),amount=Number(val('payAmount'));if(!party(val('payParty'))||!Number.isFinite(amount)||amount<=0)return;upsert(db.payments,{id:id||idFor('payment',++db.seq.payment),partyId:val('payParty'),date:val('payDate'),amount:round(amount),method:val('payMethod'),ref:val('payRef'),notes:val('payNotes')});save();closeDialog('paymentDialog');refresh();toast('Payment saved. Account balance updated.')};
+function deletePayment(id){if(confirm('Delete receipt '+id+'? Outstanding balance will be recalculated.')){db.payments=db.payments.filter(p=>p.id!==id);save();refresh()}}
+function openInvoice(id,order=''){go('invoice');$('invoiceParty').value=id;invoicePartyChanged();$('invoiceOrder').value=order;renderInvoice()}
+function invoicePartyChanged(){let id=$('invoiceParty').value,prev=$('invoiceOrder').value;$('invoiceOrder').innerHTML='<option value="">All orders · account statement</option>'+ordered(db.orders.filter(o=>o.partyId===id)).map(o=>`<option value="${o.id}">${o.id} · ${dateFmt(o.date)} · ${money(total(o))}</option>`).join('');if([...$('invoiceOrder').options].some(o=>o.value===prev))$('invoiceOrder').value=prev;renderInvoice()}
+function renderInvoice(){let p=party($('invoiceParty').value);$('printBtn').disabled=!p;if(!p){$('invoicePreview').innerHTML='<div class="panel empty">Select a party to generate its invoice or complete account statement.</div>';return}let a=account(p.id),o=a.orders.find(x=>x.id===$('invoiceOrder').value),os=o?[o]:ordered(a.orders).reverse(),s=db.settings,issue=$('invoiceDate').value||today(),bill=sum(os,total),sub=sum(os,subtotal),disc=sum(os,x=>x.discount),isStatement=!o,rows=[];for(const x of os){if(isStatement)rows.push(`<tr><td colspan="6" style="background:#edf4fa;font-weight:700">${x.id} · ${dateFmt(x.date)} · ${esc(x.status)}${x.ref?' · PO '+esc(x.ref):''}</td></tr>`);for(const [n,i] of x.items.entries())rows.push(row(td(n+1),td(esc(i.desc)+(i.variant?`<div class="muted small">${esc(i.variant)}</div>`:'')),td(esc(i.unit)),td(qty(i.qty),'num'),N(i.rate),N(itemTotal(i))));if(isStatement&&x.discount)rows.push(row(td(''),td('Order discount'),td(''),td(''),td(''),N(-x.discount)))}let receipts=isStatement&&a.payments.length?`<h3>Payment receipts</h3><div class="scroll">${table(['Date','Receipt','Method / reference','#Amount'],ordered(a.payments).reverse().map(p=>row(td(dateFmt(p.date)),td(p.id),td(esc(p.method)+(p.ref?' / '+esc(p.ref):'')),N(p.amount))))}</div>`:'';let logo=s.logo&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s.logo)?`<img class="logoimg" src="${s.logo}" alt="Company logo">`:'';$('invoicePreview').innerHTML=`<article class="invoice"><div class="invhead"><div>${logo}<div class="invcompany">${esc(s.name)}</div><div class="muted notes">${esc([s.address,s.phone,s.email].filter(Boolean).join('\n'))}</div></div><div><div class="invtitle">${isStatement?'STATEMENT':'INVOICE'}</div><div class="right small">${isStatement?p.id+' / '+issue:o.id}<br>Issued: ${dateFmt(issue)}<br>Currency: PKR</div></div></div><div class="invmeta"><div><div class="eyebrow">Bill to</div><h3 style="margin:7px 0">${esc(p.name)}</h3><div class="notes">${esc([p.contact,p.phone,p.email,p.address,p.city].filter(Boolean).join('\n'))}</div></div><div><div class="eyebrow">${isStatement?'Account information':'Order information'}</div><div style="margin-top:7px;line-height:1.8">Party ID: ${p.id}<br>${isStatement?`Total orders: ${os.length}<br>All recorded transactions (not date-filtered)`:`Order date: ${dateFmt(o.date)}<br>Status: ${esc(o.status)}${o.ref?'<br>PO: '+esc(o.ref):''}${o.delivery?'<br>Delivery: '+dateFmt(o.delivery):''}`}</div></div></div><div class="scroll">${table(['#','Fabric / description','Unit','#Qty','#Rate','#Amount'],rows)}</div>${receipts}<div class="invtotal"><div><span>Subtotal</span><b>${money(sub)}</b></div><div><span>Discount</span><b>− ${money(disc)}</b></div><div><span>${isStatement?'Total billed':'Invoice total'}</span><b>${money(bill)}</b></div>${isStatement?`<div><span>Payments received</span><b>− ${money(a.paid)}</b></div><div class="due ${a.balance>0?'owed':''}"><span>${a.balance<0?'Advance credit':'Outstanding balance'}</span><span>${pk(Math.abs(a.balance))}</span></div>`:`<div class="due"><span>Order amount</span><span>${pk(bill)}</span></div><p class="muted small">Payments are tracked at party level. See the account statement for the actual outstanding balance.</p>`}</div>${o?.notes?`<p class="notes"><b>Order notes:</b> ${esc(o.notes)}</p>`:''}<div class="invsign"><span>____________________<br>Customer acknowledgement</span><span>____________________<br>Authorized signature</span></div><div class="invfoot">${esc(s.terms)}</div></article>`}
+function renderSettings(){let s=db.settings;for(const [id,v] of Object.entries({companyName:s.name,companyPhone:s.phone,companyEmail:s.email,companyAddress:s.address,companyTerms:s.terms}))$(id).value=v||'';$('logoPreview').innerHTML=s.logo?`<img class="logoimg" src="${s.logo}" alt="Logo preview">`:''}
+$('settingsForm').onsubmit=e=>{e.preventDefault();Object.assign(db.settings,{name:val('companyName'),phone:val('companyPhone'),email:val('companyEmail'),address:val('companyAddress'),terms:val('companyTerms')});save();toast('Company settings saved')};
+$('logoInput').onchange=e=>{let f=e.target.files[0];if(!f)return;if(f.size>1024*1024||!['image/png','image/jpeg','image/webp'].includes(f.type)){alert('Choose PNG, JPG or WebP up to 1 MB.');return}let r=new FileReader();r.onload=()=>{db.settings.logo=r.result;save();$('logoPreview').innerHTML=`<img class="logoimg" src="${r.result}" alt="Logo preview">`;toast('Logo saved')};r.readAsDataURL(f)};
+function removeLogo(){db.settings.logo='';$('logoInput').value='';$('logoPreview').innerHTML='';save();toast('Logo removed')}
+function download(name,content,mime){let blob=new Blob([content],{type:mime}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function backup(){download('FabricPro_Backup_'+today()+'.json',JSON.stringify(db,null,2),'application/json');toast('Backup download started')}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);validate(d);if(confirm('Replace all current records with this backup? Export your existing backup first if needed.')){db=d;save();refresh();toast('Backup restored')}}catch(err){alert('Cannot restore: '+err.message)}e.target.value=''};r.onerror=()=>{alert('Could not read backup.');e.target.value=''};r.readAsText(f)}
+function exportCSV(type){let data;if(['vendors','purchase','outgoing'].includes(type))data=vendorCSV(type);else if(type==='parties')data=[['Party ID','Name','Contact','Phone','City','Email','Address','Orders','Sales PKR','Received PKR','Balance PKR'],...db.parties.map(p=>{let a=account(p.id);return [p.id,p.name,p.contact,p.phone,p.city,p.email,p.address,a.orders.length,a.sales,a.paid,a.balance]})];else if(type==='orders')data=[['Order ID','Party ID','Party','Date','Status','PO','Item','Color/Size','Unit','Quantity','Rate PKR','Line amount PKR','Order discount (first row)','Order total (first row)'],...db.orders.flatMap(o=>o.items.map((i,n)=>[o.id,o.partyId,partyName(o.partyId),o.date,o.status,o.ref,i.desc,i.variant,i.unit,i.qty,i.rate,itemTotal(i),n===0?o.discount:'',n===0?total(o):'']))];else data=[['Receipt ID','Party ID','Party','Date','Method','Reference','Amount PKR','Notes'],...db.payments.map(p=>[p.id,p.partyId,partyName(p.partyId),p.date,p.method,p.ref,p.amount,p.notes])];let csv=data.map(r=>r.map(v=>{let s=String(v??'');if(typeof v==='string'&&/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}).join(',')).join('\r\n');download('FabricPro_'+type+'_'+today()+'.csv','\ufeff'+csv,'text/csv;charset=utf-8');}
+function validateVendors(d){
+  const keys=['vendors','purchases','outgoing'];
+  if(keys.every(k=>d[k]===undefined)&&['vendor','purchase','outgoing'].every(k=>d.seq[k]===undefined)){for(const k of keys)d[k]=[];Object.assign(d.seq,{vendor:0,purchase:0,outgoing:0});}
+  if(keys.some(k=>!Array.isArray(d[k])))throw Error('Invalid vendor backup structure');
+  const ids=new Set(),seen=new Set();
+  for(const v of d.vendors){if(!/^VND-\d+$/.test(v.id)||typeof v.name!=='string'||!v.name.trim()||ids.has(v.id))throw Error('Invalid vendor record');ids.add(v.id);}
+  for(const [type,list,prefix] of [['purchase',d.purchases,'PUR'],['outgoing',d.outgoing,'OUT']]){
+    for(const t of list){if(!new RegExp('^'+prefix+'-\\d+$').test(t.id)||seen.has(t.id)||!ids.has(t.vendorId)||typeof t.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(t.date)||isNaN(new Date(t.date+'T12:00:00').getTime())||!Number.isFinite(t.amount)||t.amount<=0)throw Error('Invalid vendor transaction');seen.add(t.id);}
+  }
+  for(const [k,a] of [['vendor',d.vendors],['purchase',d.purchases],['outgoing',d.outgoing]])if(!Number.isSafeInteger(d.seq[k])||d.seq[k]<Math.max(0,...a.map(x=>Number(x.id.split('-')[1]))))throw Error('Invalid vendor sequence');
+}
+function vendor(id){return db.vendors.find(v=>v.id===id)}
+function vendorName(id){return vendor(id)?.name||'Unknown vendor'}
+function vendorAccount(id){let purchases=db.purchases.filter(t=>t.vendorId===id),payments=db.outgoing.filter(t=>t.vendorId===id),billed=sum(purchases,t=>t.amount),paid=sum(payments,t=>t.amount);return {purchases,payments,billed,paid,balance:round(billed-paid)}}
+function vendorOptions(id,all=false){let el=$(id),prev=el.value;el.innerHTML=`<option value="">${all?'All vendors':'Select a vendor'}</option>`+db.vendors.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(v=>`<option value="${v.id}">${esc(v.name)} · ${v.id}</option>`).join('');if([...el.options].some(o=>o.value===prev))el.value=prev;}
+function vendorBalance(n){return `<span class="${n>0?'redtext':n<0?'greentext':''}">${money(Math.abs(n))}${n<0?' ADV':''}</span>`}
+function vendorBalanceLabel(n){return n<0?'Advance credit':n>0?'Amount payable':'Settled balance'}
+function renderVendorDashboard(received){let accounts=db.vendors.map(v=>({...v,...vendorAccount(v.id)})),paid=sum(db.outgoing,t=>t.amount),billed=sum(db.purchases,t=>t.amount),due=sum(accounts,a=>Math.max(0,a.balance)),advance=sum(accounts,a=>Math.max(0,-a.balance));$('kpis').innerHTML+=kpi('Vendor bills / dues',pk(billed),'Purchase bills and opening dues')+kpi('Payments sent',pk(paid),'All recorded vendor payments','red')+kpi('Outstanding payables',pk(due),'Total still owed to vendors','red')+kpi('Net recorded cash flow',pk(received-paid),'Customer receipts minus vendor payments',received-paid<0?'red':'green')+kpi('Vendor advances',pk(advance),'Excess payments to suppliers','green')+kpi('Vendor directory',String(db.vendors.length),db.purchases.length+' bills · '+db.outgoing.length+' payments');$('dashVendors').innerHTML=table(['Vendor','#Bills / dues','#Paid','#Balance',''],accounts.sort((a,b)=>b.balance-a.balance).slice(0,15).map(v=>row(td(`<button class="linklike" onclick="openVendorLedger('${v.id}')">${esc(v.name)}</button>`),N(v.billed),N(v.paid),td(vendorBalance(v.balance),'num'),td(`<button class="btn tiny" onclick="editVendorTx('outgoing',null,'${v.id}')">Pay</button>`))))}
+function renderVendors(){let q=$('vendorSearch').value.toLowerCase();$('vendorTable').innerHTML=table(['Vendor / ID','Contact','City','#Bills / dues','#Paid','#Balance','Actions'],db.vendors.filter(v=>[v.name,v.phone,v.contact,v.city,v.id].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name)).map(v=>{let a=vendorAccount(v.id);return row(td(`<button class="linklike" onclick="openVendorLedger('${v.id}')">${esc(v.name)}</button><div class="muted small">${v.id}</div>`),td(esc(v.contact||'')+'<div class="muted small">'+esc(v.phone||'')+'</div>'),td(esc(v.city||'—')),N(a.billed),N(a.paid),td(vendorBalance(a.balance),'num'),td(`<div class="actions"><button class="btn tiny" onclick="editVendor('${v.id}')">Edit</button><button class="btn tiny" onclick="editVendorTx('purchase',null,'${v.id}')">Bill</button><button class="btn tiny" onclick="editVendorTx('outgoing',null,'${v.id}')">Pay</button><button class="btn tiny danger" onclick="deleteVendor('${v.id}')">Delete</button></div>`))}))}
+function editVendor(id){let v=vendor(id)||{};$('vendorDialogTitle').textContent=id?'Edit vendor':'Add vendor';for(const [k,x] of Object.entries({vId:v.id,vName:v.name,vContact:v.contact,vPhone:v.phone,vCity:v.city,vEmail:v.email,vBank:v.bank,vAddress:v.address,vNotes:v.notes}))$(k).value=x||'';$('vendorDialog').showModal()}
+$('vendorForm').onsubmit=e=>{e.preventDefault();let id=val('vId'),name=val('vName');if(!name)return;if(db.vendors.some(v=>v.id!==id&&v.name.toLowerCase()===name.toLowerCase())&&!confirm('A vendor with this name exists. Add another distinct vendor?'))return;upsert(db.vendors,{id:id||idFor('vendor',++db.seq.vendor),name,contact:val('vContact'),phone:val('vPhone'),city:val('vCity'),email:val('vEmail'),bank:val('vBank'),address:val('vAddress'),notes:val('vNotes')});save();closeDialog('vendorDialog');refresh();toast('Vendor saved')};
+function deleteVendor(id){let a=vendorAccount(id);if(a.purchases.length||a.payments.length){alert('This vendor has transactions. Delete or reassign those records before deleting the vendor.');return}if(confirm('Delete '+vendorName(id)+'?')){db.vendors=db.vendors.filter(v=>v.id!==id);save();refresh()}}
+function vendorList(type){return type==='purchase'?db.purchases:db.outgoing}
+function editVendorTx(type,id,vendorId){if(!db.vendors.length){toast('Add a vendor first.');editVendor();return}let t=vendorList(type).find(t=>t.id===id)||{},isBill=type==='purchase';vendorOptions('vtVendor');$('vendorTxTitle').textContent=id?'Edit '+id:isBill?'New purchase bill / opening due':'Record vendor payment';$('vtKindField').classList.toggle('hidden',!isBill);$('vtMethodField').classList.toggle('hidden',isBill);$('vtSave').textContent=isBill?'Save bill':'Save payment';for(const [k,x] of Object.entries({vtId:t.id,vtType:type,vtVendor:t.vendorId||vendorId||'',vtDate:t.date||today(),vtAmount:t.amount,vtKind:t.kind||'Purchase',vtMethod:t.method||'Cash',vtRef:t.ref,vtNotes:t.notes}))$(k).value=x??'';showVendorBalance();$('vendorTxDialog').showModal()}
+function showVendorBalance(){let id=val('vtVendor'),type=val('vtType'),old=vendorList(type).find(t=>t.id===val('vtId')),a=vendorAccount(id),factor=type==='purchase'?1:-1,amount=num(val('vtAmount')),next=round(a.balance-(old?.vendorId===id?factor*old.amount:0)+factor*amount);$('vtBalance').textContent=id?'Current '+vendorBalanceLabel(a.balance).toLowerCase()+': '+pk(Math.abs(a.balance))+' · After saving: '+pk(Math.abs(next))+' '+vendorBalanceLabel(next).toLowerCase():'Choose a vendor to see the account balance.';}
+$('vendorTxForm').onsubmit=e=>{e.preventDefault();let id=val('vtId'),type=val('vtType'),vendorId=val('vtVendor'),amount=round(Number(val('vtAmount')));if(!['purchase','outgoing'].includes(type)||!vendor(vendorId)||!Number.isFinite(amount)||amount<=0||!val('vtDate'))return;let t={id:id||idFor(type,++db.seq[type]),vendorId,date:val('vtDate'),amount,ref:val('vtRef'),notes:val('vtNotes')};if(type==='purchase')t.kind=val('vtKind');else t.method=val('vtMethod');upsert(vendorList(type),t);save();closeDialog('vendorTxDialog');refresh();toast('Vendor transaction saved. Ledger updated.')};
+function deleteVendorTx(type,id){if(confirm('Delete '+id+'? Vendor balances will be recalculated.')){if(type==='purchase')db.purchases=db.purchases.filter(t=>t.id!==id);else db.outgoing=db.outgoing.filter(t=>t.id!==id);save();refresh()}}
+function renderVendorTx(type){let f=$(type+'Filter').value,list=ordered(vendorList(type).filter(t=>!f||t.vendorId===f)),isBill=type==='purchase';$(type+'Summary').innerHTML=kpi(isBill?'Total bills / dues':'Total payments sent',pk(sum(list,t=>t.amount)),f?vendorName(f):'All vendors',isBill?'':'red')+kpi('Transactions',String(list.length));$(type+'Table').innerHTML=table([isBill?'Bill / date':'Payment / date','Vendor',isBill?'Type':'Method','Reference','Notes','#Amount','Actions'],list.map(t=>row(td(`<b>${t.id}</b><div class="muted small">${dateFmt(t.date)}</div>`),td(`<button class="linklike" onclick="openVendorLedger('${t.vendorId}')">${esc(vendorName(t.vendorId))}</button>`),td(esc(isBill?t.kind:t.method)),td(esc(t.ref||'—')),td(esc(t.notes||'—'),'notes'),N(t.amount),td(`<div class="actions"><button class="btn tiny" onclick="editVendorTx('${type}','${t.id}')">Edit</button><button class="btn tiny danger" onclick="deleteVendorTx('${type}','${t.id}')">Delete</button></div>`))))}
+function openVendorLedger(id){go('vendorledger');$('vendorLedgerSelect').value=id;renderVendorLedger()}
+function renderVendorLedger(){let v=vendor(val('vendorLedgerSelect'));$('vendorPrint').disabled=!v;if(!v){$('vendorLedgerSummary').innerHTML='';$('vendorStatement').innerHTML='<div class="panel empty">Select a vendor to view its account.</div>';return}let a=vendorAccount(v.id),s=db.settings;$('vendorLedgerSummary').innerHTML=kpi('Total bills / dues',pk(a.billed))+kpi('Payments sent',pk(a.paid),'','green')+kpi(vendorBalanceLabel(a.balance),pk(Math.abs(a.balance)),'',a.balance>0?'red':'green')+kpi('Transactions',String(a.purchases.length+a.payments.length));let tx=[...a.purchases.map(t=>({...t,bill:t.amount,payment:0,desc:t.kind})),...a.payments.map(t=>({...t,bill:0,payment:t.amount,desc:'Payment · '+t.method}))].sort((a,b)=>a.date.localeCompare(b.date)||(b.bill>0)-(a.bill>0)||a.id.localeCompare(b.id,undefined,{numeric:true})),run=0;let rows=tx.map(t=>{run=round(run+t.bill-t.payment);return row(td(dateFmt(t.date)),td(esc(t.id)+(t.ref?'<div class="muted small">'+esc(t.ref)+'</div>':'')),td(esc(t.desc)+(t.notes?'<div class="muted small notes">'+esc(t.notes)+'</div>':'')),N(t.bill),N(t.payment),td(vendorBalance(run),'num'))});let logo=s.logo&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s.logo)?`<img class="logoimg" src="${s.logo}" alt="Company logo">`:'';$('vendorStatement').innerHTML=`<article class="invoice"><div class="invhead"><div>${logo}<div class="invcompany">${esc(s.name)}</div><div class="notes muted">${esc([s.address,s.phone,s.email].filter(Boolean).join('\n'))}</div></div><div><div class="invtitle">VENDOR STATEMENT</div><div class="right small">${v.id}<br>Issued: ${dateFmt(today())}<br>Currency: PKR</div></div></div><div class="invmeta"><div><div class="eyebrow">Vendor / supplier</div><h3 style="margin:7px 0">${esc(v.name)}</h3><div class="notes">${esc([v.contact,v.phone,v.email,v.address,v.city].filter(Boolean).join('\n'))}</div></div><div><div class="eyebrow">Account information</div><div style="margin-top:7px">All recorded bills and payments<br>ADV = advance paid to vendor</div></div></div><div class="scroll">${table(['Date','Reference','Description','#Bill / due','#Paid','#Running balance'],rows)}</div><div class="invtotal"><div><span>Total bills / dues</span><b>${money(a.billed)}</b></div><div><span>Payments sent</span><b>− ${money(a.paid)}</b></div><div class="due ${a.balance>0?'owed':''}"><span>${vendorBalanceLabel(a.balance)}</span><span>${pk(Math.abs(a.balance))}</span></div></div><div class="invsign"><span>____________________<br>Vendor acknowledgement</span><span>____________________<br>Authorized signature</span></div></article>`}
+function vendorCSV(type){if(type==='vendors')return [['Vendor ID','Name','Contact','Phone','City','Email','Address','Bank details','Bills / dues PKR','Paid PKR','Payable balance PKR','Notes'],...db.vendors.map(v=>{let a=vendorAccount(v.id);return [v.id,v.name,v.contact,v.phone,v.city,v.email,v.address,v.bank,a.billed,a.paid,a.balance,v.notes]})];return [[type==='purchase'?'Bill ID':'Payment ID','Vendor ID','Vendor','Date',type==='purchase'?'Bill type':'Payment method','Reference','Amount PKR','Notes'],...vendorList(type).map(t=>[t.id,t.vendorId,vendorName(t.vendorId),t.date,type==='purchase'?t.kind:t.method,t.ref,t.amount,t.notes])]}
+
+
+function extras(){db.expenses??=[];db.orderCosts??={};}
+function validateExtra(d){if(d.expenses!==undefined&&(!Array.isArray(d.expenses)||d.expenses.some(e=>!/^EXP-[a-zA-Z0-9-]+$/.test(e.id)||!/^\d{4}-\d{2}-\d{2}$/.test(e.date)||!Number.isFinite(e.amount)||e.amount<=0||typeof e.category!=='string'||typeof e.notes!=='string')||new Set(d.expenses.map(e=>e.id)).size!==d.expenses.length))throw Error('Invalid expense record');if(d.orderCosts!==undefined&&(!d.orderCosts||typeof d.orderCosts!=='object'||Array.isArray(d.orderCosts)||Object.entries(d.orderCosts).some(([k,v])=>!d.orders.some(o=>o.id===k)||!Number.isFinite(v)||v<0)))throw Error('Invalid order cost');}
+function profitStats(test=()=>true){extras();let orders=db.orders.filter(o=>test(o.date)),delivered=orders.filter(o=>o.status==='Delivered'),sales=sum(orders,total),recognized=sum(delivered,total),purchases=sum(db.purchases.filter(t=>test(t.date)&&t.kind!=='Opening due'),t=>t.amount),received=sum(db.payments.filter(t=>test(t.date)),t=>t.amount),sent=sum(db.outgoing.filter(t=>test(t.date)),t=>t.amount),expenses=sum(db.expenses.filter(t=>test(t.date)),t=>t.amount),missing=delivered.filter(o=>!Object.hasOwn(db.orderCosts,o.id)).length,cost=sum(delivered,o=>db.orderCosts[o.id]??0),gross=round(recognized-cost),net=round(gross-expenses);return {orders,delivered,sales,recognized,purchases,received,sent,expenses,missing,cost,gross,net,estimate:round(sales-purchases-expenses),cash:round(received-sent-expenses)};}
+function profitFilter(){let p=val('profitPeriod'),a=val('profitFrom'),b=val('profitTo'),t=today();$('profitFrom').disabled=$('profitTo').disabled=p!=='custom';return d=>p==='all'||(p==='month'&&d.startsWith(t.slice(0,7)))||(p==='year'&&d.startsWith(t.slice(0,4)))||(p==='custom'&&(!a||d>=a)&&(!b||d<=b));}
+function profitCards(x){return kpi('Total order sales',pk(x.sales),'All statuses')+kpi('Vendor purchases / services',pk(x.purchases),'Excludes opening dues')+kpi('Payments received',pk(x.received),'Customer cash in','green')+kpi('Payments to vendors',pk(x.sent),'Supplier cash out','red')+kpi('Operating expenses',pk(x.expenses),'Separately entered','red')+kpi('Estimated trading surplus',pk(x.estimate),'All sales less purchases and expenses',x.estimate<0?'red':'green')+kpi('Recorded cash flow',pk(x.cash),'Receipts less vendor payments and expenses',x.cash<0?'red':'green')+kpi('Delivered sales',pk(x.recognized),'By order date')+kpi('Delivered order costs',pk(x.cost),x.missing?x.missing+' delivered orders missing costs':'All delivered orders costed')+kpi('Gross profit',x.missing?'Not ready':pk(x.gross),'Delivered sales less actual costs',x.gross<0?'red':'green')+kpi('Net profit (recorded)',x.missing?'Not ready':pk(x.net),'Gross profit less entered expenses',x.net<0?'red':'green')+kpi('Net profit margin',x.missing||!x.recognized?'—':(100*x.net/x.recognized).toFixed(2)+'%','Based on delivered sales');}
+function renderDashProfit(){let x=profitStats();$('dashProfit').innerHTML=kpi('Purchases / services',pk(x.purchases),'Excludes opening dues')+kpi('Operating expenses',pk(x.expenses))+kpi('Estimated surplus',pk(x.estimate),'All order sales less bills & expenses',x.estimate<0?'red':'green')+kpi('Net profit (recorded)',x.missing?'Not ready':pk(x.net),x.missing?x.missing+' delivered orders missing cost':'Delivered sales less costs & expenses',x.net<0?'red':'green');}
+function renderProfit(){let f=profitFilter(),x=profitStats(f);$('profitKPIs').innerHTML=profitCards(x);$('profitNote').textContent=(x.missing?'Enter costs for '+x.missing+' delivered orders to unlock profit. ':'All delivered orders have a cost entry. ')+'Profit uses delivered orders by order date and separately recorded expenses. Estimated trading surplus assumes purchases relate to sales; opening dues are excluded. No inventory valuation, tax or accrual adjustment is calculated automatically.';$('costTable').innerHTML=table(['Order','Party','Status','#Sale','#Direct cost','Action'],ordered(x.orders).map(o=>row(td(esc(o.id)+'<div class="muted small">'+dateFmt(o.date)+'</div>'),td(esc(partyName(o.partyId))),td(status(o.status)),N(total(o)),td(Object.hasOwn(db.orderCosts,o.id)?money(db.orderCosts[o.id]):'Not entered','num'),td(`<button class="btn tiny" onclick="editCost('${o.id}')">Set cost</button>`))));$('expenseTable').innerHTML=table(['Date','Category','Description','#Amount','Action'],db.expenses.filter(e=>f(e.date)).slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>row(td(dateFmt(e.date)),td(esc(e.category)),td(esc(e.notes)),N(e.amount),td(`<button class="btn tiny" onclick="editExpense('${e.id}')">Edit</button> <button class="btn tiny danger" onclick="deleteExpense('${e.id}')">Delete</button>`))));if(!$('expenseDate').value)$('expenseDate').value=today();}
+function editCost(id){extras();let old=db.orderCosts[id],v=prompt('Enter actual direct cost (PKR) for '+id+'. Enter 0 only if genuinely zero.',old??'');if(v===null)return;if(!v.trim()||!Number.isFinite(Number(v))||Number(v)<0){alert('Enter a valid non-negative cost.');return;}db.orderCosts[id]=round(Number(v));save();renderProfit();toast('Order cost saved');}
+function clearExpense(){$('expenseForm').reset();$('expenseId').value='';$('expenseDate').value=today();}
+function editExpense(id){let e=db.expenses.find(e=>e.id===id);if(!e)return;for(let [k,v] of Object.entries({expenseId:e.id,expenseDate:e.date,expenseCategory:e.category,expenseAmount:e.amount,expenseNotes:e.notes}))$(k).value=v;$('expenseForm').scrollIntoView({behavior:'smooth'});}
+function deleteExpense(id){if(confirm('Delete this expense? Its document, if any, will remain.')){db.expenses=db.expenses.filter(e=>e.id!==id);save();clearExpense();renderProfit();}}
+$('expenseForm').onsubmit=e=>{e.preventDefault();extras();let amount=round(Number(val('expenseAmount')));if(!Number.isFinite(amount)||amount<=0)return;let id=val('expenseId')||'EXP-'+crypto.randomUUID();upsert(db.expenses,{id,date:val('expenseDate'),category:val('expenseCategory'),amount,notes:val('expenseNotes')});save();clearExpense();renderProfit();toast('Expense saved');};
+const docCategories={'customer-orders':'Customer Orders','vendor-bills':'Vendor Bills','payment-receipts':'Payment Receipts','bank-transfers':'Bank Transfers','expense-receipts':'Expense Receipts','other':'Other Documents'};
+let docList=[];
+function documentOptions(){extras();let el=$('docRecord'),prev=el.value;let groups=[['Orders',db.orders,o=>partyName(o.partyId)],['Customer receipts',db.payments,o=>partyName(o.partyId)],['Vendor bills',db.purchases,o=>vendorName(o.vendorId)],['Vendor payments',db.outgoing,o=>vendorName(o.vendorId)],['Expenses',db.expenses,o=>o.notes]];el.innerHTML='<option value="">No linked record</option>'+groups.map(([label,items,name])=>`<optgroup label="${label}">${items.map(o=>`<option value="${esc(o.id)}">${esc(o.id)} · ${esc(name(o))}</option>`).join('')}</optgroup>`).join('');if([...el.options].some(o=>o.value===prev))el.value=prev;if(!$('docDate').value)$('docDate').value=today();}
+
+async function loadDocuments(){
+  try {
+    if(sbClient){
+      const { data, error } = await sbClient.from('documents').select('id,name,category,record,notes,doc_date,extension,size,created_at').order('created_at', { ascending: false });
+      if(!error && data){
+        docList = data.map(d => ({ id: d.id, name: d.name, category: d.category, record: d.record, notes: d.notes, date: d.doc_date, extension: d.extension, size: d.size, created: d.created_at }));
+        renderDocumentList();
+        return;
+      }
+    }
+    docList = JSON.parse(localStorage.getItem(LS_DOCS_KEY) || '[]');
+    renderDocumentList();
+  } catch(e){
+    if($('docTable')) $('docTable').textContent = e.message;
+  }
+}
+
+async function downloadDoc(id){
+  try {
+    let base64 = null, name = 'document';
+    if(sbClient){
+      const { data, error } = await sbClient.from('documents').select('name,content_base64').eq('id', id).maybeSingle();
+      if(!error && data){ base64 = data.content_base64; name = data.name; }
+    }
+    if(!base64){
+      const localDocs = JSON.parse(localStorage.getItem(LS_DOCS_KEY) || '[]');
+      const found = localDocs.find(x => x.id === id);
+      if(found){ base64 = found.content_base64; name = found.name; }
+    }
+    if(!base64) return alert('Document file not found.');
+    const a = document.createElement('a');
+    a.href = 'data:application/octet-stream;base64,' + base64;
+    a.download = name;
+    a.click();
+  } catch(e){ alert('Download failed: ' + e.message); }
+}
+
+function renderDocumentList(){
+  let f = val('docFilter'), q = val('docSearch').toLowerCase();
+  $('docTable').innerHTML = table(
+    ['Date','Folder','File','Linked record','Notes','Action'],
+    docList.filter(d => (!f || d.category === f) && [d.name, d.record, d.notes].join(' ').toLowerCase().includes(q))
+      .map(d => row(td(dateFmt(d.date)), td(esc(docCategories[d.category] || d.category)), td(esc(d.name)), td(esc(d.record || '—')), td(esc(d.notes)), td(`<button type="button" class="btn tiny" onclick="downloadDoc('${esc(d.id)}')">Download</button>`)))
+  );
+}
+
+$('documentForm').onsubmit = async e => {
+  e.preventDefault();
+  let file = $('docFile').files[0];
+  if(!file) return;
+  if(file.size > 10*1024*1024){ alert('File exceeds 10 MB'); return; }
+  $('docUpload').disabled = true;
+  try {
+    let base64 = await new Promise((resolve, reject) => {
+      let r = new FileReader();
+      r.onload = () => resolve(r.result.split(',')[1]);
+      r.onerror = reject;
+      r.readAsDataURL(file);
+    });
+    const docObj = {
+      id: 'DOC-' + Date.now(),
+      name: file.name,
+      category: val('docCategory'),
+      record: val('docRecord'),
+      date: val('docDate'),
+      notes: val('docNotes'),
+      extension: file.name.includes('.') ? '.' + file.name.split('.').pop().toLowerCase() : '',
+      size: file.size,
+      content_base64: base64,
+      created: new Date().toISOString()
+    };
+    if(sbClient){
+      const { error } = await sbClient.from('documents').insert({
+        id: docObj.id, name: docObj.name, category: docObj.category, record: docObj.record,
+        notes: docObj.notes, doc_date: docObj.date, extension: docObj.extension, size: docObj.size,
+        content_base64: docObj.content_base64
+      });
+      if(error) throw error;
+    } else {
+      const localDocs = JSON.parse(localStorage.getItem(LS_DOCS_KEY) || '[]');
+      localDocs.unshift(docObj);
+      localStorage.setItem(LS_DOCS_KEY, JSON.stringify(localDocs));
+    }
+    $('docFile').value = '';
+    $('docNotes').value = '';
+    await loadDocuments();
+    toast(sbClient ? 'Document saved to Supabase' : 'Document saved locally');
+  } catch(e){
+    alert('Document not saved: ' + e.message);
+  } finally {
+    $('docUpload').disabled = false;
+  }
+};
+
+function getClientOrderUrl(){
+  const origin = window.location.origin;
+  if(origin && origin !== 'null' && !origin.startsWith('file:')){
+    return origin + '/order';
+  }
+  return window.location.href.split('#')[0].split('?')[0] + '?order=1';
+}
+
+function updateClientLinkField(){
+  if($('clientOrderLinkInput')) $('clientOrderLinkInput').value = getClientOrderUrl();
+}
+
+function copyClientOrderLink(){
+  const input = $('clientOrderLinkInput');
+  if(!input) return;
+  input.select();
+  if(navigator.clipboard) navigator.clipboard.writeText(input.value).then(() => toast('Client order link copied!')).catch(() => { document.execCommand('copy'); toast('Client order link copied!'); });
+  else { document.execCommand('copy'); toast('Client order link copied!'); }
+}
+
+function openOnlineOrdersFromBell(){
+  go('portaladmin');
+  loadInbox();
+}
+
+async function signOut(){
+  sessionStorage.removeItem(LS_SESS_KEY);
+  localStorage.removeItem(LS_SESS_KEY);
+  showView('login');
+}
+
+async function loadAccounts(){
+  if($('portalAccounts')) $('portalAccounts').innerHTML = '<p class="muted small">Direct client link mode active — clients do not need a login password. Share the Direct Client Order Link above.</p>';
+}
+function openPartyPortal(id){
+  go('portaladmin');
+  if($('portalParty')) $('portalParty').value = id;
+}
+async function issueAccount(){
+  copyClientOrderLink();
+}
+async function disableAccount(){
+  toast('Direct client order link is active.');
+}
+
+async function fetchOnlineOrdersList(){
+  if(sbClient){
+    const { data, error } = await sbClient.from('online_orders').select('*').order('created_at', { ascending: false });
+    if(!error && data){
+      return data.map(r => ({
+        id: r.id,
+        party: r.party_id || '',
+        partyName: r.customer_name + (r.customer_phone ? ' (' + r.customer_phone + ')' : ''),
+        customerName: r.customer_name,
+        customerPhone: r.customer_phone || '',
+        customerCity: r.customer_city || '',
+        created: r.created_at ? r.created_at.slice(0, 19).replace('T', ' ') : '',
+        status: r.status || 'New',
+        orderId: r.order_id || '',
+        delivery: r.delivery || '',
+        notes: r.notes || '',
+        items: Array.isArray(r.items) ? r.items : []
+      }));
+    }
+  }
+  try {
+    return JSON.parse(localStorage.getItem(LS_ORDERS_KEY) || '[]');
+  } catch(e){ return []; }
+}
+
+let inboxRows = [];
+async function loadInbox(){
+  try {
+    let a = await fetchOnlineOrdersList();
+    inboxRows = a;
+    let n = a.filter(x => x.status === 'New').length;
+    if($('inboxCount')) $('inboxCount').textContent = n ? '(' + n + ')' : '';
+    if($('dashInboxCount')) $('dashInboxCount').textContent = n ? '(' + n + ')' : '';
+    if($('dashInboxText')) $('dashInboxText').textContent = n ? n + ' new online order(s): ' + a.filter(x => x.status === 'New').map(x => x.customerName || x.partyName).join(', ') : 'No new online orders';
+    const bellBadge = $('topBellBadge');
+    if(bellBadge){
+      bellBadge.textContent = String(n);
+      bellBadge.className = 'bell-badge ' + (n > 0 ? 'has-new' : 'zero');
+    }
+    updateClientLinkField();
+    if(current !== 'portaladmin') return;
+    if($('inboxList') && $('inboxList').querySelector('input:focus, select:focus')) return;
+    const partyOptions = '<option value="__AUTO__">Auto-create / match party by name</option>' + db.parties.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.id)})</option>`).join('');
+    $('inboxList').innerHTML = a.map((x, j) => `
+      <div class="panel">
+        <h3>${esc(x.partyName || x.customerName)} · ${esc(x.status)}</h3>
+        <p class="muted small">${esc(x.id)} · ${esc(x.created)} ${x.customerCity ? '· ' + esc(x.customerCity) : ''} ${x.orderId ? '· ' + esc(x.orderId) : ''}</p>
+        <p>Delivery: ${esc(x.delivery || 'Not specified')}<br>${esc(x.notes || '')}</p>
+        ${x.status === 'New' ? `<div class="toolbar"><label class="small muted">Link to Party:</label><select id="inboxParty${j}" style="max-width:280px">${partyOptions}</select></div>` : ''}
+        <div class="scroll">${table(['Item','Size / colour','Qty',...(x.status==='New'?['Selling rate (PKR)']:[])], x.items.map((i, k) => row(td(esc(i.desc)), td(esc(i.variant)), td(esc(i.qty)), ...(x.status==='New'?[td(`<input id="inboxRate${j}_${k}" type="number" min="0" max="1000000000" step="0.01" placeholder="Required">`)]:[]))))}</div>
+        ${x.status === 'New' ? `<div class="toolbar"><button class="btn green" onclick="decideInbox(${j},'accept')">Approve &amp; create order</button><button class="btn danger" onclick="decideInbox(${j},'reject')">Decline</button></div>` : ''}
+      </div>
+    `).join('') || '<p class="muted">No online orders yet. Share the client link above to receive orders.</p>';
+  } catch(e){
+    if(current === 'portaladmin' && $('inboxList')) $('inboxList').textContent = e.message;
+  }
+}
+
+async function decideInbox(j, action){
+  let x = inboxRows[j];
+  if(!x) return;
+  let rates = [];
+  if(action === 'accept'){
+    rates = x.items.map((i, k) => {
+      let el = $('inboxRate' + j + '_' + k);
+      return el && el.value.trim() !== '' ? Number(el.value) : NaN;
+    });
+    if(rates.some(r => !Number.isFinite(r) || r < 0 || r > 1e9)) return alert('Enter a selling rate for every item.');
+  }
+  if(!confirm(action === 'accept' ? 'Approve this online order and record it as a sales order?' : 'Decline this online order?')) return;
+  try {
+    let createdOrderId = null;
+    if(action === 'accept'){
+      const selParty = $('inboxParty' + j) ? $('inboxParty' + j).value : '__AUTO__';
+      let pid = selParty !== '__AUTO__' ? selParty : '';
+      if(!pid){
+        const cname = (x.customerName || x.partyName || 'Online Client').trim();
+        const existing = db.parties.find(p => p.name.toLowerCase() === cname.toLowerCase() || (x.customerPhone && p.phone && p.phone === x.customerPhone));
+        if(existing){
+          pid = existing.id;
+        } else {
+          db.seq.party = (db.seq.party || db.parties.length) + 1;
+          pid = 'PTY-' + String(db.seq.party).padStart(5, '0');
+          db.parties.push({ id: pid, name: cname, contact: cname, phone: x.customerPhone || '', city: x.customerCity || '', email: '', address: x.customerCity || '', notes: 'Created from Online Order ' + x.id });
+        }
+      }
+      const maxOrderSeq = Math.max(db.seq.order || 0, ...db.orders.map(o => parseInt((o.id || '0').split('-')[1], 10) || 0));
+      db.seq.order = maxOrderSeq + 1;
+      createdOrderId = 'ORD-' + String(db.seq.order).padStart(5, '0');
+      db.orders.push({
+        id: createdOrderId,
+        partyId: pid,
+        date: today(),
+        status: 'Pending',
+        ref: x.id,
+        delivery: x.delivery || '',
+        discount: 0,
+        notes: x.notes || '',
+        items: x.items.map((i, idx) => ({ desc: i.desc, variant: i.variant || '', qty: Number(i.qty), unit: i.unit || 'Piece', rate: Math.round(rates[idx] * 100) / 100 }))
+      });
+      save();
+      refresh();
+    }
+    const newStatus = action === 'accept' ? 'Accepted' : 'Declined';
+    if(sbClient){
+      const { error } = await sbClient.from('online_orders').update({ status: newStatus, order_id: createdOrderId }).eq('id', x.id);
+      if(error) throw error;
+    } else {
+      const list = JSON.parse(localStorage.getItem(LS_ORDERS_KEY) || '[]');
+      const target = list.find(o => o.id === x.id);
+      if(target){ target.status = newStatus; target.orderId = createdOrderId; }
+      localStorage.setItem(LS_ORDERS_KEY, JSON.stringify(list));
+    }
+    if(createdOrderId) toast('Created ' + createdOrderId);
+    else toast('Order declined');
+    await loadInbox();
+  } catch(e){
+    alert(e.message);
+  }
+}
+
+// === CLOUD SETTINGS UI ===
+function populateCloudSettingsForm(){
+  const cfg = getCloudConfig();
+  if($('sbUrlInput')) $('sbUrlInput').value = cfg.url;
+  if($('sbKeyInput')) $('sbKeyInput').value = cfg.key;
+  if($('admUserInput')) $('admUserInput').value = cfg.adminUser;
+  if($('sbStatusText')) $('sbStatusText').textContent = sbClient ? 'Connected to Supabase' : 'Not connected (using local storage)';
+}
+
+async function saveCloudSettings(){
+  const cfg = getCloudConfig();
+  const next = {
+    url: ($('sbUrlInput')?.value || '').trim(),
+    key: ($('sbKeyInput')?.value || '').trim(),
+    adminUser: ($('admUserInput')?.value || 'admin').trim().toLowerCase(),
+    adminPass: ($('admPassInput')?.value || '').trim() || cfg.adminPass
+  };
+  localStorage.setItem(LS_CFG_KEY, JSON.stringify(next));
+  if($('admPassInput')) $('admPassInput').value = '';
+  initSupabaseClient();
+  if(sbClient){
+    try {
+      await sbClient.from('admin_users').upsert({ username: next.adminUser, password: next.adminPass, role: 'admin', updated_at: new Date().toISOString() });
+      await hydrateFromCloudOrSeed();
+      subscribeRealtimeOrders();
+      await loadInbox();
+      if($('sbStatusText')) $('sbStatusText').textContent = '✓ Connected & synced!';
+      toast('Supabase connected successfully');
+    } catch(e){
+      if($('sbStatusText')) $('sbStatusText').textContent = '⚠ Connection error: ' + e.message;
+    }
+  } else {
+    if($('sbStatusText')) $('sbStatusText').textContent = 'Saved locally (enter URL & Key to connect Supabase)';
+    toast('Settings saved');
+  }
+}
+
+async function pushLocalToSupabase(){
+  if(!sbClient) return alert('Enter Supabase URL and Anon Key first and click Save & Connect.');
+  try {
+    const { error } = await sbClient.from('app_state').upsert({ id: 1, revision: revision || 1, payload: db, updated_at: new Date().toISOString() });
+    if(error) throw error;
+    toast('All business data pushed to Supabase!');
+  } catch(e){ alert('Sync failed: ' + e.message); }
+}
+
+let realtimeChannel = null;
+function subscribeRealtimeOrders(){
+  if(!sbClient || realtimeChannel) return;
+  try {
+    realtimeChannel = sbClient.channel('online_orders_live')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'online_orders' }, () => { loadInbox(); })
+      .subscribe();
+  } catch(e){ console.warn('Realtime subscribe warning:', e); }
+}
+
+// === CLIENT ORDER VIEW LOGIC ===
+function getClientToken(){
+  let t = localStorage.getItem(LS_CLIENT_TOKEN_KEY);
+  if(!t){ t = 'CLT-' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(LS_CLIENT_TOKEN_KEY, t); }
+  return t;
+}
+
+function coAddLine(){
+  const lines = $('coLines');
+  if(!lines || lines.children.length >= 100) return;
+  const el = document.createElement('div');
+  el.className = 'line';
+  el.innerHTML = '<input class="desc" aria-label="Product" placeholder="Product" required maxlength="200"><input class="variant" aria-label="Size or colour" placeholder="Size / colour" maxlength="100"><input class="qty" aria-label="Quantity" type="number" min="1" max="1000000" step="1" placeholder="Qty" required><button type="button" class="secondary">×</button>';
+  el.querySelector('button').onclick = () => { if(lines.children.length > 1) el.remove(); };
+  lines.appendChild(el);
+}
+
+async function coLoadHistory(){
+  const hist = $('coHistory');
+  if(!hist) return;
+  const myToken = getClientToken();
+  try {
+    let rows = [];
+    if(sbClient){
+      const { data, error } = await sbClient.from('online_orders').select('*').eq('client_token', myToken).order('created_at', { ascending: false });
+      if(!error && data) rows = data;
+    } else {
+      rows = JSON.parse(localStorage.getItem(LS_ORDERS_KEY) || '[]').filter(x => x.clientToken === myToken);
+    }
+    hist.innerHTML = rows.map(x => `
+      <article>
+        <b>${esc(x.id)}</b> · ${esc(x.status || 'New')} ${x.order_id || x.orderId ? '· ' + esc(x.order_id || x.orderId) : ''}<br>
+        <small>${esc((x.created_at || x.created || '').slice(0, 19).replace('T', ' '))}</small>
+        <p>${(x.items || []).map(i => `${esc(i.desc)} · ${esc(i.variant || '')} × ${esc(i.qty)}`).join('<br>')}</p>
+        ${x.notes ? `<small>${esc(x.notes)}</small>` : ''}
+      </article>
+    `).join('') || '<p>No orders submitted from this device yet.</p>';
+  } catch(e){
+    hist.textContent = e.message;
+  }
+}
+
+function initClientOrderPage(){
+  initSupabaseClient();
+  if($('coLines') && $('coLines').children.length === 0) coAddLine();
+  if($('coAdd')) $('coAdd').onclick = coAddLine;
+  if($('coRefresh')) $('coRefresh').onclick = coLoadHistory;
+  if($('coForm')){
+    $('coForm').onsubmit = async e => {
+      e.preventDefault();
+      $('coSubmit').disabled = true;
+      $('coMsg').textContent = '';
+      try {
+        const items = [...$('coLines').children].map(el => ({
+          desc: el.querySelector('.desc').value.trim(),
+          variant: el.querySelector('.variant').value.trim(),
+          qty: Number(el.querySelector('.qty').value),
+          unit: 'Piece'
+        })).filter(i => i.desc && i.qty > 0);
+        if(!items.length) throw Error('Add at least one item');
+        const id = 'REQ-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
+        const myToken = getClientToken();
+        const name = $('coName').value.trim();
+        const phone = $('coPhone').value.trim();
+        const city = $('coCity').value.trim();
+        const delivery = $('coDelivery').value;
+        const notes = $('coNotes').value.trim();
+        if(sbClient){
+          const { error } = await sbClient.from('online_orders').insert({
+            id, client_token: myToken, customer_name: name, customer_phone: phone,
+            customer_city: city, items, delivery, notes, status: 'New'
+          });
+          if(error) throw error;
+        } else {
+          const list = JSON.parse(localStorage.getItem(LS_ORDERS_KEY) || '[]');
+          list.unshift({
+            id, clientToken: myToken, partyName: name + (phone ? ' (' + phone + ')' : ''),
+            customerName: name, customerPhone: phone, customerCity: city,
+            items, delivery, notes, status: 'New', created: new Date().toISOString().slice(0, 19).replace('T', ' ')
+          });
+          localStorage.setItem(LS_ORDERS_KEY, JSON.stringify(list));
+        }
+        $('coMsg').className = 'ok-msg';
+        $('coMsg').textContent = '✓ Order submitted successfully! Reference: ' + id;
+        $('coLines').innerHTML = '';
+        $('coNotes').value = '';
+        $('coDelivery').value = '';
+        coAddLine();
+        coLoadHistory();
+      } catch(err){
+        $('coMsg').className = 'error';
+        $('coMsg').textContent = err.message || 'Could not submit order';
+      } finally {
+        $('coSubmit').disabled = false;
+      }
+    };
+  }
+  coLoadHistory();
+}
+
+// === ROUTING & LOGIN CONTROLLER ===
+function isClientOrderRoute(){
+  const p = (window.location.pathname || '').toLowerCase();
+  const q = new URLSearchParams(window.location.search);
+  const h = (window.location.hash || '').toLowerCase();
+  return p === '/order' || p.startsWith('/order/') || q.has('order') || q.get('page') === 'order' || h === '#order';
+}
+
+function showView(view){
+  $('fp-login-view').classList.toggle('fp-view-hidden', view !== 'login');
+  $('fp-order-view').classList.toggle('fp-view-hidden', view !== 'order');
+  $('fp-admin-view').classList.toggle('fp-view-hidden', view !== 'admin');
+}
+
+async function bootAdminApp(){
+  document.title = 'Fabric Business Manager';
+  showView('admin');
+  loadDatabase();
+  $('today').textContent = dateFmt(today());
+  $('invoiceDate').value = today();
+  refresh();
+  go('dashboard');
+  populateCloudSettingsForm();
+  updateClientLinkField();
+  await hydrateFromCloudOrSeed();
+  populateCloudSettingsForm();
+  await loadInbox();
+  subscribeRealtimeOrders();
+}
+
+$('fpLoginForm').onsubmit = async e => {
+  e.preventDefault();
+  $('loginMessage').textContent = '';
+  const u = $('fpLoginU').value.trim().toLowerCase();
+  const p = $('fpLoginP').value;
+  initSupabaseClient();
+  let ok = false;
+  if(sbClient){
+    try {
+      const { data } = await sbClient.from('admin_users').select('username,password').eq('username', u).maybeSingle();
+      if(data && data.password === p) ok = true;
+    } catch(err){ console.warn('Supabase auth check fallback:', err); }
+  }
+  if(!ok){
+    const cfg = getCloudConfig();
+    if(u === cfg.adminUser && p === cfg.adminPass) ok = true;
+  }
+  if(!ok){
+    $('loginMessage').textContent = 'Invalid username or password';
+    return;
+  }
+  sessionStorage.setItem(LS_SESS_KEY, '1');
+  localStorage.setItem(LS_SESS_KEY, '1');
+  $('fpLoginP').value = '';
+  await bootAdminApp();
+};
+
+window.addEventListener('storage', e => {
+  if(e.key === LS_ORDERS_KEY && !$('fp-admin-view').classList.contains('fp-view-hidden')){
+    loadInbox();
+  }
+});
+
+(function bootRouter(){
+  if(isClientOrderRoute()){
+    document.title = 'Fabric Pro — Online Order';
+    showView('order');
+    initClientOrderPage();
+  } else if(sessionStorage.getItem(LS_SESS_KEY) === '1' || localStorage.getItem(LS_SESS_KEY) === '1'){
+    bootAdminApp();
+  } else {
+    document.title = 'Fabric Pro Login';
+    showView('login');
+  }
+  setInterval(() => {
+    if(!$('fp-admin-view').classList.contains('fp-view-hidden') && current !== 'portaladmin'){
+      loadInbox();
+    }
+  }, 10000);
+})();
+</script>
+</body></html>
