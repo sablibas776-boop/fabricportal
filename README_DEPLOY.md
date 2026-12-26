@@ -1,23 +1,12 @@
-# Fabric Pro (SABLIBAS) — Vercel & Supabase Deployment Guide
+# Fabric Pro (SABLIBAS) — V2 Complete Vercel & Supabase Package
 
-## 1. Setup Supabase Database
-1. Create a free project at https://supabase.com
-2. Open **SQL Editor -> New Query**, paste the full contents of `schema.sql`, and click **Run**.
-3. Go to **Project Settings -> API** and copy your **Project URL** and **anon public key**.
+## What's Included in V2
+1. **Dynamic Company Logo Everywhere:** Upload your logo once in Admin `Settings & Backup` — it automatically syncs to Supabase and displays on the **Login Page**, **Admin Portal Sidebar**, and **Customer / Client Portal Header**.
+2. **Per-Party Customer Portal Login:** Create/reset or disable party logins from `Parties -> Portal login` or `Online Orders -> Customer portal accounts`. Customers sign in at the main URL (`/`) with their party ID (e.g. `pty-00001`) and password to submit orders and track live order statuses.
+3. **Direct Client Order Link (`/order`):** Clients without a login can still submit orders directly via `https://your-site.vercel.app/order`.
+4. **Top Notification Bell (🔔) + Delete Online Orders:** Live badge counter on Admin header, plus a Delete button on every incoming order.
 
-## 2. Connect Supabase
-- **Option A (Before Deploy — Recommended):** Open `supabase-config.js` and paste your `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
-- **Option B (After Deploy):** Login to Admin (`admin` / `admin123`), open **Settings & Backup -> Supabase Cloud Sync**, paste your URL & Anon Key, and click **Save & Connect Supabase** (then click **Sync Local Data to Supabase** once to upload all pre-loaded SABLIBAS records).
-
-## 3. Deploy Live on Vercel
-1. Upload this folder to GitHub or import it directly at https://vercel.com/new
-2. Framework Preset: **Other** (static HTML, zero build command needed).
-3. Click **Deploy**.
-
-## 4. Live URLs
-- **Admin Login & Main Portal:** `https://your-project.vercel.app/`
-  - Default Login: `admin` / `admin123` (changeable in Settings)
-  - Opens directly to **Dashboard** with **Top Notification Bell (🔔)** for instant Online Orders access.
-- **Direct Client Order Link:** `https://your-project.vercel.app/order`
-  - Client ONLY sees the Order Filling Form (no login, no admin portal).
-  - Submitted orders appear live on Admin's **Top Bell (🔔)** and **Online Orders** page.
+## Quick Setup
+1. Run `schema.sql` in **Supabase -> SQL Editor** (safe to run even if tables already exist — it adds `customer_users` and permissions without deleting existing data).
+2. Upload all 6 files (inside the folder, not the folder itself) to your GitHub repo root (`sablibas776-boop/fabricportal`).
+3. Vercel will auto-deploy in 15-20 seconds!

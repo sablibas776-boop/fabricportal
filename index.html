@@ -7,7 +7,7 @@
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 <style>
-/* === MERGED VIEWS (EXACT ORIGINAL DESIGNS) & TOP BELL === */
+/* === MERGED VIEWS (EXACT ORIGINAL DESIGNS), BRAND LOGO & TOP BELL === */
 .fp-view-hidden{display:none!important}
 .top-right-tools{display:flex;align-items:center;gap:10px}
 .bell-btn{position:relative;background:white;border:1px solid var(--line);color:var(--ink);width:40px;height:40px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 3px 10px #12395a0d;transition:transform .15s,border-color .15s}
@@ -18,10 +18,14 @@
 .bell-badge.has-new{animation:bellPulse 1.8s infinite}
 .share-link-box{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
 .share-link-box input{flex:1;min-width:220px;background:#f7fafd;font-family:Consolas,monospace;font-size:13px}
+.side-brand-logo{width:42px;height:42px;object-fit:contain;border-radius:10px;background:#fff;padding:3px;flex-shrink:0}
+.login-brand-logo{max-width:140px;max-height:68px;object-fit:contain;display:block;margin:0 0 12px}
+.portal-brand-wrap{display:flex;align-items:center;gap:12px}
+.portal-brand-logo{width:42px;height:42px;object-fit:contain;border-radius:8px;background:#fff;padding:3px;flex-shrink:0}
 
 /* Exact login.html design scoped to #fp-login-view */
 #fp-login-view{background:#eef4fa;color:#163553;font:16px 'Segoe UI',Arial,sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;padding:16px}
-#fp-login-view main{background:white;border:1px solid #dce6ef;border-radius:16px;padding:32px;width:min(350px,88vw);box-shadow:0 12px 50px #1232}
+#fp-login-view main{background:white;border:1px solid #dce6ef;border-radius:16px;padding:32px;width:min(360px,88vw);box-shadow:0 12px 50px #1232}
 #fp-login-view h1{font-size:28px;margin:8px 0 6px;letter-spacing:0}
 #fp-login-view p{margin:0 0 8px}
 #fp-login-view label{display:block;margin:16px 0 5px;font-size:15px;color:#163553;font-weight:400}
@@ -32,7 +36,7 @@
 
 /* Exact portal.html design scoped to #fp-order-view */
 #fp-order-view{margin:0;background:#f2f6fa;color:#17334d;font:15px 'Segoe UI',Arial,sans-serif;min-height:100vh}
-#fp-order-view header{background:#102e50;color:white;padding:20px;display:flex;justify-content:space-between;align-items:center}
+#fp-order-view header{background:#102e50;color:white;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 #fp-order-view main{max-width:900px;margin:auto;padding:16px}
 #fp-order-view h1{font-size:28px;margin:16px 0 12px}
 #fp-order-view h2{font-size:20px;margin:0 0 12px}
@@ -53,12 +57,13 @@
 </head><body class="">
 <div id="fp-login-view" class="fp-view-hidden">
   <main>
-    <small>FABRIC PRO · BUSINESS PORTAL</small>
+    <img id="loginBrandLogo" class="login-brand-logo hidden" alt="Company logo">
+    <small id="loginBrandName">FABRIC PRO · BUSINESS PORTAL</small>
     <h1>Sign in</h1>
-    <p>Admin access</p>
+    <p>Admin and customer access</p>
     <form id="fpLoginForm">
       <label for="fpLoginU">Username</label>
-      <input id="fpLoginU" autocomplete="username" required placeholder="admin">
+      <input id="fpLoginU" autocomplete="username" required placeholder="admin or party ID (e.g. pty-00001)">
       <label for="fpLoginP">Password</label>
       <input id="fpLoginP" type="password" autocomplete="current-password" required placeholder="Password">
       <button type="submit">Sign in</button>
@@ -69,16 +74,19 @@
 
 <div id="fp-order-view" class="fp-view-hidden">
   <header>
-    <div><b>FABRIC PRO</b><div>Online Order Form</div></div>
-    <small style="color:#cfe0f2">Client Order Portal</small>
+    <div class="portal-brand-wrap">
+      <img id="portalBrandLogo" class="portal-brand-logo hidden" alt="Company logo">
+      <div><b id="portalBrandName">FABRIC PRO</b><div id="portalSubLabel">Customer Portal</div></div>
+    </div>
+    <button type="button" class="secondary hidden" id="coLogout">Sign out</button>
   </header>
   <main>
-    <h1 id="coBrandName">Place Your Order</h1>
+    <h1 id="coBrandName">Your account</h1>
     <section>
       <h2>New order</h2>
-      <p>Enter your details, item, size / colour and quantity. Your supplier will confirm the price.</p>
+      <p>Enter item, size / colour and quantity. Your supplier will confirm the price.</p>
       <form id="coForm">
-        <div class="cust-grid">
+        <div class="cust-grid" id="coGuestFields">
           <div><label for="coName">Your Name / Business *</label><input id="coName" required maxlength="120" placeholder="e.g. Al-Noor Fabrics"></div>
           <div><label for="coPhone">Phone / WhatsApp *</label><input id="coPhone" required maxlength="40" placeholder="e.g. 0300-1234567"></div>
           <div><label for="coCity">City / Address (optional)</label><input id="coCity" maxlength="160" placeholder="e.g. Faisalabad"></div>
@@ -95,7 +103,7 @@
       </form>
     </section>
     <section>
-      <h2>My submitted orders</h2>
+      <h2>My orders</h2>
       <button type="button" class="secondary" id="coRefresh">Refresh</button>
       <div id="coHistory"></div>
     </section>
@@ -103,8 +111,8 @@
 </div>
 
 <div id="fp-admin-view" class="fp-view-hidden">
-<div class="shell"><aside class="side"><div class="brand"><div class="mark">F</div><div><b>FABRIC PRO</b><small>BUSINESS MANAGER</small></div></div><nav id="nav"><button class="nav" data-page="portaladmin"><span>↳</span>Online Orders <b id="inboxCount"></b></button><button class="nav" data-page="dashboard"><span>▦</span>Dashboard</button><button class="nav" data-page="parties"><span>♙</span>Parties</button><button class="nav active" data-page="orders"><span>▤</span>Orders</button><button class="nav" data-page="payments"><span>◉</span>Payments In</button><button class="nav" data-page="vendors"><span>♟</span>Vendors / Suppliers</button><button class="nav" data-page="purchases"><span>▤</span>Purchase Bills</button><button class="nav" data-page="outgoing"><span>↗</span>Payments Out</button><button class="nav" data-page="vendorledger"><span>≡</span>Vendor Ledger</button><button class="nav" data-page="ledger"><span>≡</span>Party Ledger</button><button class="nav" data-page="invoice"><span>▧</span>Invoice Studio</button><button class="nav" data-page="profit"><span>▥</span>Profit &amp; Expenses</button><button class="nav" data-page="documents"><span>▣</span>Documents &amp; Receipts</button><button class="nav" data-page="settings"><span>⚙</span>Settings &amp; Backup</button></nav><button class="nav" onclick="signOut()">Sign out</button><div class="sidefooter">FABRIC PRO · Cloud &amp; Vercel Edition<br/><span id="syncModeBadge">Local / Supabase Sync</span></div></aside><main class="main"><header class="top"><div><div class="eyebrow">Business workspace</div><h1 id="pageTitle">Orders</h1><div class="sub" id="pageSub">Every repeat order stays linked to the same party.</div></div><div class="top-right-tools"><button type="button" class="bell-btn" id="topBellBtn" onclick="openOnlineOrdersFromBell()" title="Online Orders"><span>🔔</span><span class="bell-badge zero" id="topBellBadge">0</span></button><div class="pill" id="today">12 Dec 2026</div></div></header>
-<section class="page hidden" id="page-portaladmin"><div class="panel"><h2>Direct client order link</h2><p class="muted">Share this link with any client. They will ONLY see the order filling page and their submitted orders will appear right here and on the top notification bell.</p><div class="share-link-box"><input id="clientOrderLinkInput" readonly/><button class="btn primary" type="button" onclick="copyClientOrderLink()">Copy client link</button><button class="btn" type="button" onclick="window.open(document.getElementById('clientOrderLinkInput').value,'_blank')">Open order page</button></div></div><div class="panel"><div class="toolbar"><h2>Incoming customer orders</h2><button class="btn" onclick="loadInbox()">Refresh</button></div><p class="muted">New requests are not counted as sales until you approve with selling prices.</p><div id="inboxList"></div></div></section><section class="page hidden" id="page-dashboard"><div class="notice no-print"><button class="btn primary" onclick="go('portaladmin')">Customer order inbox <b id="dashInboxCount"></b></button> <span id="dashInboxText">Checking for new orders…</span></div><div class="grid" id="kpis"></div><div class="panel"><div class="toolbar"><h2>Profit overview · all recorded dates</h2><button class="btn primary" onclick="go('profit')">Profit &amp; expenses</button></div><div class="grid" id="dashProfit"></div><p class="muted small">Estimated surplus is not final profit. Enter actual order costs and operating expenses to calculate delivered-order profit.</p></div><div class="toolbar"><button class="btn primary" onclick="editOrder()">+ New order</button><button class="btn green" onclick="editPayment()">+ Receive payment</button><button class="btn" onclick="editParty()">+ Add party</button><button class="btn primary" onclick="editVendorTx('purchase')">+ Purchase bill</button><button class="btn danger" onclick="editVendorTx('outgoing')">+ Pay vendor</button><span class="muted small" id="saveStatus">Database connection pending</span></div><div class="twocol"><div class="panel"><h2>Sales trend · last 6 months</h2><div id="trend"></div></div><div class="panel"><h2>Order status</h2><div id="statuses"></div></div></div><div class="panel"><div class="toolbar"><h2>Party-wise account summary</h2><button class="btn tiny" onclick="go('parties')">All parties</button></div><div class="scroll" id="dashParties"></div></div><div class="panel"><div class="toolbar"><h2>Vendor-wise account summary</h2><button class="btn tiny" onclick="go('vendors')">All vendors</button></div><div class="scroll" id="dashVendors"></div></div><div class="panel"><h2>Recent orders</h2><div class="scroll" id="recent"></div></div></section>
+<div class="shell"><aside class="side"><div class="brand"><img id="sideBrandLogo" class="side-brand-logo hidden" alt="Logo"/><div class="mark" id="sideBrandMark">F</div><div><b id="sideBrandName">FABRIC PRO</b><small>BUSINESS MANAGER</small></div></div><nav id="nav"><button class="nav" data-page="portaladmin"><span>↳</span>Online Orders <b id="inboxCount"></b></button><button class="nav" data-page="dashboard"><span>▦</span>Dashboard</button><button class="nav" data-page="parties"><span>♙</span>Parties</button><button class="nav active" data-page="orders"><span>▤</span>Orders</button><button class="nav" data-page="payments"><span>◉</span>Payments In</button><button class="nav" data-page="vendors"><span>♟</span>Vendors / Suppliers</button><button class="nav" data-page="purchases"><span>▤</span>Purchase Bills</button><button class="nav" data-page="outgoing"><span>↗</span>Payments Out</button><button class="nav" data-page="vendorledger"><span>≡</span>Vendor Ledger</button><button class="nav" data-page="ledger"><span>≡</span>Party Ledger</button><button class="nav" data-page="invoice"><span>▧</span>Invoice Studio</button><button class="nav" data-page="profit"><span>▥</span>Profit &amp; Expenses</button><button class="nav" data-page="documents"><span>▣</span>Documents &amp; Receipts</button><button class="nav" data-page="settings"><span>⚙</span>Settings &amp; Backup</button></nav><button class="nav" onclick="signOut()">Sign out</button><div class="sidefooter">FABRIC PRO · Cloud &amp; Vercel Edition<br/><span id="syncModeBadge">Local / Supabase Sync</span></div></aside><main class="main"><header class="top"><div><div class="eyebrow">Business workspace</div><h1 id="pageTitle">Orders</h1><div class="sub" id="pageSub">Every repeat order stays linked to the same party.</div></div><div class="top-right-tools"><button type="button" class="bell-btn" id="topBellBtn" onclick="openOnlineOrdersFromBell()" title="Online Orders"><span>🔔</span><span class="bell-badge zero" id="topBellBadge">0</span></button><div class="pill" id="today">12 Dec 2026</div></div></header>
+<section class="page hidden" id="page-portaladmin"><div class="panel"><h2>Direct client order link (No login required)</h2><p class="muted">Share this link with any client who wants to place an order directly, or create per-party login accounts below so customers can sign in at the main link and track their orders.</p><div class="share-link-box"><input id="clientOrderLinkInput" readonly/><button class="btn primary" type="button" onclick="copyClientOrderLink()">Copy client link</button><button class="btn" type="button" onclick="window.open(document.getElementById('clientOrderLinkInput').value,'_blank')">Open order page</button></div></div><div class="panel"><h2>Customer portal accounts</h2><div class="toolbar"><select id="portalParty" style="max-width:320px"></select><button class="btn primary" onclick="issueAccount()">Create / reset login</button><button class="btn danger" onclick="disableAccount()">Disable login</button></div><p class="muted">Username is the party ID (e.g. pty-00001). Send the username, password, and your main portal link privately to the customer so they can sign in and place/track orders.</p><div id="portalCredentials" class="notice hidden"></div><div id="portalAccounts"></div></div><div class="panel"><div class="toolbar"><h2>Incoming customer orders</h2><button class="btn" onclick="loadInbox()">Refresh</button></div><p class="muted">New requests are not counted as sales until you approve with selling prices.</p><div id="inboxList"></div></div></section><section class="page hidden" id="page-dashboard"><div class="notice no-print"><button class="btn primary" onclick="go('portaladmin')">Customer order inbox <b id="dashInboxCount"></b></button> <span id="dashInboxText">Checking for new orders…</span></div><div class="grid" id="kpis"></div><div class="panel"><div class="toolbar"><h2>Profit overview · all recorded dates</h2><button class="btn primary" onclick="go('profit')">Profit &amp; expenses</button></div><div class="grid" id="dashProfit"></div><p class="muted small">Estimated surplus is not final profit. Enter actual order costs and operating expenses to calculate delivered-order profit.</p></div><div class="toolbar"><button class="btn primary" onclick="editOrder()">+ New order</button><button class="btn green" onclick="editPayment()">+ Receive payment</button><button class="btn" onclick="editParty()">+ Add party</button><button class="btn primary" onclick="editVendorTx('purchase')">+ Purchase bill</button><button class="btn danger" onclick="editVendorTx('outgoing')">+ Pay vendor</button><span class="muted small" id="saveStatus">Database connection pending</span></div><div class="twocol"><div class="panel"><h2>Sales trend · last 6 months</h2><div id="trend"></div></div><div class="panel"><h2>Order status</h2><div id="statuses"></div></div></div><div class="panel"><div class="toolbar"><h2>Party-wise account summary</h2><button class="btn tiny" onclick="go('parties')">All parties</button></div><div class="scroll" id="dashParties"></div></div><div class="panel"><div class="toolbar"><h2>Vendor-wise account summary</h2><button class="btn tiny" onclick="go('vendors')">All vendors</button></div><div class="scroll" id="dashVendors"></div></div><div class="panel"><h2>Recent orders</h2><div class="scroll" id="recent"></div></div></section>
 <section class="page hidden" id="page-parties"><div class="panel"><div class="toolbar"><h2>Customer directory</h2><input class="search" id="partySearch" oninput="renderParties()" placeholder="Search party, contact, city"/><button class="btn primary" onclick="editParty()">+ Add party</button></div><div class="scroll" id="partyTable"></div></div></section>
 <section class="page" id="page-orders"><div class="panel"><div class="toolbar"><h2>All sales orders</h2><input class="search" id="orderSearch" oninput="renderOrders()" placeholder="Search order or party"/><select id="orderFilter" onchange="renderOrders()" style="width:auto"></select><button class="btn primary" onclick="editOrder()">+ New order</button></div><div class="scroll" id="orderTable"></div></div></section>
 <section class="page hidden" id="page-payments"><div class="panel"><div class="toolbar"><h2>Payment receipts</h2><select id="paymentFilter" onchange="renderPayments()" style="width:auto"></select><button class="btn green" onclick="editPayment()">+ Receive payment</button></div><div class="scroll" id="paymentTable"></div></div><div class="notice">Payments are credited to the selected party's overall account. Record advances here as well; they reduce the outstanding balance.</div></section>
@@ -117,7 +125,7 @@
 <section class="page hidden" id="page-profit"><div class="panel"><div class="toolbar"><h2>Profit &amp; loss report</h2><select id="profitPeriod" style="width:auto" onchange="renderProfit()"><option value="all">All time</option><option value="month">This month</option><option value="year">This year</option><option value="custom">Custom dates</option></select><input id="profitFrom" type="date" style="width:auto" onchange="renderProfit()"><input id="profitTo" type="date" style="width:auto" onchange="renderProfit()"></div><div class="grid" id="profitKPIs"></div><div class="notice" id="profitNote"></div></div><div class="panel"><h2>Actual order costs</h2><p class="muted small">Enter direct cost of the goods sold for each order (fabric, stitching, direct freight, etc.). Do not repeat these costs as operating expenses. Delivered sales are grouped by order date, not delivery date.</p><div class="scroll" id="costTable"></div></div><div class="panel"><h2>Operating expenses</h2><form id="expenseForm"><input type="hidden" id="expenseId"><div class="fields"><div class="field"><label>Date</label><input type="date" id="expenseDate" required></div><div class="field"><label>Category</label><select id="expenseCategory"><option>Transport</option><option>Salary</option><option>Rent</option><option>Utilities</option><option>Packing</option><option>Marketing</option><option>Other</option></select></div><div class="field"><label>Amount PKR</label><input type="number" min="0.01" step="0.01" id="expenseAmount" required></div><div class="field wide"><label>Description</label><input id="expenseNotes" required maxlength="300"></div></div><button class="btn primary">Save expense</button> <button class="btn" type="button" onclick="clearExpense()">Clear</button></form><p class="muted small">Only enter operating expenses not already included in order costs or vendor bills. Cash flow below assumes these expenses were paid.</p><div class="scroll" id="expenseTable"></div></div></section>
 <section class="page hidden" id="page-documents"><div class="panel"><h2>Upload bill, receipt or document</h2><form id="documentForm"><div class="fields"><div class="field"><label>Folder / category</label><select id="docCategory" required><option value="customer-orders">Customer Orders</option><option value="vendor-bills">Vendor Bills</option><option value="payment-receipts">Payment Receipts</option><option value="bank-transfers">Bank Transfers</option><option value="expense-receipts">Expense Receipts</option><option value="other">Other Documents</option></select></div><div class="field"><label>Related record (optional)</label><select id="docRecord"></select></div><div class="field"><label>Document date</label><input id="docDate" type="date" required></div><div class="field wide"><label>PDF, JPG, PNG or WebP — max 10 MB per file</label><input id="docFile" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp" required></div><div class="field wide"><label>Notes / reference</label><input id="docNotes" maxlength="300"></div></div><button id="docUpload" class="btn primary">Upload &amp; save</button></form><div class="notice">Files are stored separately in the documents folder on this computer, not in the browser. Copy the entire program folder to a private backup drive. JSON backups do not include attachments.</div></div><div class="panel"><div class="toolbar"><h2>Document library</h2><select id="docFilter" style="width:auto" onchange="renderDocumentList()"><option value="">All folders</option><option value="customer-orders">Customer Orders</option><option value="vendor-bills">Vendor Bills</option><option value="payment-receipts">Payment Receipts</option><option value="bank-transfers">Bank Transfers</option><option value="expense-receipts">Expense Receipts</option><option value="other">Other Documents</option></select><input id="docSearch" class="search" placeholder="Search name, reference, notes" oninput="renderDocumentList()"><button class="btn" onclick="loadDocuments()">Refresh</button></div><div class="scroll" id="docTable"></div></div></section>
 <section class="page hidden" id="page-settings"><div class="panel"><h2>Supabase Cloud Sync &amp; Admin Login</h2>
-<p class="muted">Connect your Supabase project to sync business data, documents, and live client online orders across devices on Vercel.</p>
+<p class="muted">Connect your Supabase project to sync business data, company logo, customer logins, documents, and live client online orders across devices on Vercel.</p>
 <div class="fields">
   <div class="field wide"><label>Supabase Project URL</label><input id="sbUrlInput" placeholder="https://xxxxxxxxxxxx.supabase.co"/></div>
   <div class="field wide"><label>Supabase Anon Public Key</label><input id="sbKeyInput" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."/></div>
@@ -158,11 +166,86 @@ const LS_STATE_KEY = 'fabric_pro_state_v1';
 const LS_REV_KEY = 'fabric_pro_rev_v1';
 const LS_ORDERS_KEY = 'fabric_pro_online_orders_v1';
 const LS_DOCS_KEY = 'fabric_pro_docs_v1';
+const LS_CUST_USERS_KEY = 'fabric_pro_customer_users_v1';
 const LS_CFG_KEY = 'fabric_pro_supabase_cfg_v1';
-const LS_SESS_KEY = 'fabric_pro_admin_session_v1';
+const LS_SESS_KEY = 'fabric_pro_session_v2';
 const LS_CLIENT_TOKEN_KEY = 'fabric_pro_client_token_v1';
 
 let sbClient = null;
+let currentSession = null;
+
+function isValidLogoDataUrl(logo){
+  return typeof logo === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(logo);
+}
+
+function applyBrandBranding(settings){
+  if(!settings) return;
+  const name = (settings.name || 'FABRIC PRO').trim();
+  const logo = isValidLogoDataUrl(settings.logo) ? settings.logo : '';
+
+  // 1. Login page branding
+  const loginLogo = $('loginBrandLogo');
+  if(loginLogo){
+    if(logo){ loginLogo.src = logo; loginLogo.classList.remove('hidden'); }
+    else { loginLogo.removeAttribute('src'); loginLogo.classList.add('hidden'); }
+  }
+  if($('loginBrandName')) $('loginBrandName').textContent = name.toUpperCase();
+
+  // 2. Admin sidebar branding
+  const sideLogo = $('sideBrandLogo');
+  const sideMark = $('sideBrandMark');
+  if(sideLogo && sideMark){
+    if(logo){ sideLogo.src = logo; sideLogo.classList.remove('hidden'); sideMark.classList.add('hidden'); }
+    else { sideLogo.removeAttribute('src'); sideLogo.classList.add('hidden'); sideMark.classList.remove('hidden'); }
+  }
+  if($('sideBrandName')) $('sideBrandName').textContent = name;
+
+  // 3. Customer / Client Portal header branding
+  const portalLogo = $('portalBrandLogo');
+  if(portalLogo){
+    if(logo){ portalLogo.src = logo; portalLogo.classList.remove('hidden'); }
+    else { portalLogo.removeAttribute('src'); portalLogo.classList.add('hidden'); }
+  }
+  if($('portalBrandName')) $('portalBrandName').textContent = name;
+}
+
+async function fetchPublicState(){
+  initSupabaseClient();
+  // Try Supabase first
+  if(sbClient){
+    try {
+      const { data, error } = await sbClient.from('app_state').select('revision,payload').eq('id', 1).maybeSingle();
+      if(!error && data && data.payload){
+        return data.payload;
+      }
+    } catch(e){ console.warn('Public state supabase read skipped:', e); }
+  }
+  // Fallback to localStorage
+  try {
+    const raw = localStorage.getItem(LS_STATE_KEY);
+    if(raw) return JSON.parse(raw);
+  } catch(e){}
+  // Fallback to initial-data.json
+  try {
+    const res = await fetch('initial-data.json');
+    if(res.ok) return await res.json();
+  } catch(e){}
+  return null;
+}
+
+async function loadPublicBranding(){
+  // Instant paint from local cache if available
+  try {
+    const raw = localStorage.getItem(LS_STATE_KEY);
+    if(raw){
+      const cached = JSON.parse(raw);
+      if(cached && cached.settings) applyBrandBranding(cached.settings);
+    }
+  } catch(e){}
+  const state = await fetchPublicState();
+  if(state && state.settings) applyBrandBranding(state.settings);
+  return state;
+}
 
 function getCloudConfig(){
   let saved = {};
@@ -198,6 +281,7 @@ function loadDatabase(){
       validate(parsed);
       db = parsed;
       revision = Number(localStorage.getItem(LS_REV_KEY) || 1);
+      applyBrandBranding(db.settings);
     }
     loaded = true;
     storageOK = true;
@@ -220,6 +304,7 @@ async function hydrateFromCloudOrSeed(){
         localStorage.setItem(LS_STATE_KEY, JSON.stringify(db));
         localStorage.setItem(LS_REV_KEY, String(revision));
         loaded = true; storageOK = true;
+        applyBrandBranding(db.settings);
         if($('saveStatus')) $('saveStatus').textContent = '✓ Synced with Supabase';
         refresh();
         return;
@@ -236,6 +321,7 @@ async function hydrateFromCloudOrSeed(){
         revision = 1;
         localStorage.setItem(LS_STATE_KEY, JSON.stringify(db));
         localStorage.setItem(LS_REV_KEY, '1');
+        applyBrandBranding(db.settings);
         if(sbClient){
           await sbClient.from('app_state').upsert({ id: 1, revision: 1, payload: db, updated_at: new Date().toISOString() });
         }
@@ -280,7 +366,7 @@ function go(page){current=page;document.body.classList.toggle('vendor-print',pag
 $('nav').addEventListener('click',e=>{let b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
 function options(id,all=false){let el=$(id),prev=el.value;el.innerHTML=`<option value="">${all?'All parties':'Select a party'}</option>`+db.parties.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<option value="${p.id}">${esc(p.name)} · ${p.id}</option>`).join('');if([...el.options].some(o=>o.value===prev))el.value=prev;}
 function refresh(){['orderFilter','paymentFilter'].forEach(x=>options(x,true));['ledgerParty','invoiceParty','oParty','payParty'].forEach(x=>options(x));vendorOptions('purchaseFilter',true);vendorOptions('outgoingFilter',true);vendorOptions('vendorLedgerSelect');vendorOptions('vtVendor');renderPage()}
-function renderPage(){if(current==='portaladmin'){if($('portalParty'))options('portalParty');loadInbox();}if(current==='profit')renderProfit();if(current==='documents'){documentOptions();loadDocuments();}if(current==='dashboard')renderDashboard();if(current==='parties')renderParties();if(current==='orders')renderOrders();if(current==='payments')renderPayments();if(current==='ledger')renderLedger();if(current==='invoice')invoicePartyChanged();if(current==='settings')renderSettings();if(current==='vendors')renderVendors();if(current==='purchases')renderVendorTx('purchase');if(current==='outgoing')renderVendorTx('outgoing');if(current==='vendorledger')renderVendorLedger()}
+function renderPage(){if(current==='portaladmin'){options('portalParty');loadInbox();loadAccounts();}if(current==='profit')renderProfit();if(current==='documents'){documentOptions();loadDocuments();}if(current==='dashboard')renderDashboard();if(current==='parties')renderParties();if(current==='orders')renderOrders();if(current==='payments')renderPayments();if(current==='ledger')renderLedger();if(current==='invoice')invoicePartyChanged();if(current==='settings')renderSettings();if(current==='vendors')renderVendors();if(current==='purchases')renderVendorTx('purchase');if(current==='outgoing')renderVendorTx('outgoing');if(current==='vendorledger')renderVendorLedger()}
 function table(headers,rows){return `<table><thead><tr>${headers.map(h=>`<th class="${h.startsWith('#')?'num':''}">${esc(h.replace(/^#/,''))}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${headers.length}" class="empty">No records yet.</td></tr>`}</tbody></table>`}
 function kpi(label,value,sub='',cls=''){return `<div class="kpi ${cls}"><label>${esc(label)}</label><strong>${esc(value)}</strong><div class="muted small">${esc(sub)}</div></div>`}
 function td(v,cls=''){return `<td class="${cls}">${v}</td>`}const row=(...cells)=>'<tr>'+cells.join('')+'</tr>';const N=x=>td(money(x),'num');
@@ -312,9 +398,9 @@ function openInvoice(id,order=''){go('invoice');$('invoiceParty').value=id;invoi
 function invoicePartyChanged(){let id=$('invoiceParty').value,prev=$('invoiceOrder').value;$('invoiceOrder').innerHTML='<option value="">All orders · account statement</option>'+ordered(db.orders.filter(o=>o.partyId===id)).map(o=>`<option value="${o.id}">${o.id} · ${dateFmt(o.date)} · ${money(total(o))}</option>`).join('');if([...$('invoiceOrder').options].some(o=>o.value===prev))$('invoiceOrder').value=prev;renderInvoice()}
 function renderInvoice(){let p=party($('invoiceParty').value);$('printBtn').disabled=!p;if(!p){$('invoicePreview').innerHTML='<div class="panel empty">Select a party to generate its invoice or complete account statement.</div>';return}let a=account(p.id),o=a.orders.find(x=>x.id===$('invoiceOrder').value),os=o?[o]:ordered(a.orders).reverse(),s=db.settings,issue=$('invoiceDate').value||today(),bill=sum(os,total),sub=sum(os,subtotal),disc=sum(os,x=>x.discount),isStatement=!o,rows=[];for(const x of os){if(isStatement)rows.push(`<tr><td colspan="6" style="background:#edf4fa;font-weight:700">${x.id} · ${dateFmt(x.date)} · ${esc(x.status)}${x.ref?' · PO '+esc(x.ref):''}</td></tr>`);for(const [n,i] of x.items.entries())rows.push(row(td(n+1),td(esc(i.desc)+(i.variant?`<div class="muted small">${esc(i.variant)}</div>`:'')),td(esc(i.unit)),td(qty(i.qty),'num'),N(i.rate),N(itemTotal(i))));if(isStatement&&x.discount)rows.push(row(td(''),td('Order discount'),td(''),td(''),td(''),N(-x.discount)))}let receipts=isStatement&&a.payments.length?`<h3>Payment receipts</h3><div class="scroll">${table(['Date','Receipt','Method / reference','#Amount'],ordered(a.payments).reverse().map(p=>row(td(dateFmt(p.date)),td(p.id),td(esc(p.method)+(p.ref?' / '+esc(p.ref):'')),N(p.amount))))}</div>`:'';let logo=s.logo&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s.logo)?`<img class="logoimg" src="${s.logo}" alt="Company logo">`:'';$('invoicePreview').innerHTML=`<article class="invoice"><div class="invhead"><div>${logo}<div class="invcompany">${esc(s.name)}</div><div class="muted notes">${esc([s.address,s.phone,s.email].filter(Boolean).join('\n'))}</div></div><div><div class="invtitle">${isStatement?'STATEMENT':'INVOICE'}</div><div class="right small">${isStatement?p.id+' / '+issue:o.id}<br>Issued: ${dateFmt(issue)}<br>Currency: PKR</div></div></div><div class="invmeta"><div><div class="eyebrow">Bill to</div><h3 style="margin:7px 0">${esc(p.name)}</h3><div class="notes">${esc([p.contact,p.phone,p.email,p.address,p.city].filter(Boolean).join('\n'))}</div></div><div><div class="eyebrow">${isStatement?'Account information':'Order information'}</div><div style="margin-top:7px;line-height:1.8">Party ID: ${p.id}<br>${isStatement?`Total orders: ${os.length}<br>All recorded transactions (not date-filtered)`:`Order date: ${dateFmt(o.date)}<br>Status: ${esc(o.status)}${o.ref?'<br>PO: '+esc(o.ref):''}${o.delivery?'<br>Delivery: '+dateFmt(o.delivery):''}`}</div></div></div><div class="scroll">${table(['#','Fabric / description','Unit','#Qty','#Rate','#Amount'],rows)}</div>${receipts}<div class="invtotal"><div><span>Subtotal</span><b>${money(sub)}</b></div><div><span>Discount</span><b>− ${money(disc)}</b></div><div><span>${isStatement?'Total billed':'Invoice total'}</span><b>${money(bill)}</b></div>${isStatement?`<div><span>Payments received</span><b>− ${money(a.paid)}</b></div><div class="due ${a.balance>0?'owed':''}"><span>${a.balance<0?'Advance credit':'Outstanding balance'}</span><span>${pk(Math.abs(a.balance))}</span></div>`:`<div class="due"><span>Order amount</span><span>${pk(bill)}</span></div><p class="muted small">Payments are tracked at party level. See the account statement for the actual outstanding balance.</p>`}</div>${o?.notes?`<p class="notes"><b>Order notes:</b> ${esc(o.notes)}</p>`:''}<div class="invsign"><span>____________________<br>Customer acknowledgement</span><span>____________________<br>Authorized signature</span></div><div class="invfoot">${esc(s.terms)}</div></article>`}
 function renderSettings(){let s=db.settings;for(const [id,v] of Object.entries({companyName:s.name,companyPhone:s.phone,companyEmail:s.email,companyAddress:s.address,companyTerms:s.terms}))$(id).value=v||'';$('logoPreview').innerHTML=s.logo?`<img class="logoimg" src="${s.logo}" alt="Logo preview">`:''}
-$('settingsForm').onsubmit=e=>{e.preventDefault();Object.assign(db.settings,{name:val('companyName'),phone:val('companyPhone'),email:val('companyEmail'),address:val('companyAddress'),terms:val('companyTerms')});save();toast('Company settings saved')};
-$('logoInput').onchange=e=>{let f=e.target.files[0];if(!f)return;if(f.size>1024*1024||!['image/png','image/jpeg','image/webp'].includes(f.type)){alert('Choose PNG, JPG or WebP up to 1 MB.');return}let r=new FileReader();r.onload=()=>{db.settings.logo=r.result;save();$('logoPreview').innerHTML=`<img class="logoimg" src="${r.result}" alt="Logo preview">`;toast('Logo saved')};r.readAsDataURL(f)};
-function removeLogo(){db.settings.logo='';$('logoInput').value='';$('logoPreview').innerHTML='';save();toast('Logo removed')}
+$('settingsForm').onsubmit=e=>{e.preventDefault();Object.assign(db.settings,{name:val('companyName'),phone:val('companyPhone'),email:val('companyEmail'),address:val('companyAddress'),terms:val('companyTerms')});save();applyBrandBranding(db.settings);toast('Company settings saved')};
+$('logoInput').onchange=e=>{let f=e.target.files[0];if(!f)return;if(f.size>1024*1024||!['image/png','image/jpeg','image/webp'].includes(f.type)){alert('Choose PNG, JPG or WebP up to 1 MB.');return}let r=new FileReader();r.onload=()=>{db.settings.logo=r.result;save();applyBrandBranding(db.settings);$('logoPreview').innerHTML=`<img class="logoimg" src="${r.result}" alt="Logo preview">`;toast('Logo saved & updated across all portals')};r.readAsDataURL(f)};
+function removeLogo(){db.settings.logo='';$('logoInput').value='';$('logoPreview').innerHTML='';save();applyBrandBranding(db.settings);toast('Logo removed')}
 function download(name,content,mime){let blob=new Blob([content],{type:mime}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function backup(){download('FabricPro_Backup_'+today()+'.json',JSON.stringify(db,null,2),'application/json');toast('Backup download started')}
 function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);validate(d);if(confirm('Replace all current records with this backup? Export your existing backup first if needed.')){db=d;save();refresh();toast('Backup restored')}}catch(err){alert('Cannot restore: '+err.message)}e.target.value=''};r.onerror=()=>{alert('Could not read backup.');e.target.value=''};r.readAsText(f)}
@@ -470,6 +556,14 @@ function getClientOrderUrl(){
   return window.location.href.split('#')[0].split('?')[0] + '?order=1';
 }
 
+function getMainLoginUrl(){
+  const origin = window.location.origin;
+  if(origin && origin !== 'null' && !origin.startsWith('file:')){
+    return origin + '/';
+  }
+  return window.location.href.split('#')[0].split('?')[0];
+}
+
 function updateClientLinkField(){
   if($('clientOrderLinkInput')) $('clientOrderLinkInput').value = getClientOrderUrl();
 }
@@ -487,26 +581,138 @@ function openOnlineOrdersFromBell(){
   loadInbox();
 }
 
+function saveSession(sess){
+  currentSession = sess;
+  if(sess){
+    sessionStorage.setItem(LS_SESS_KEY, JSON.stringify(sess));
+    localStorage.setItem(LS_SESS_KEY, JSON.stringify(sess));
+  } else {
+    sessionStorage.removeItem(LS_SESS_KEY);
+    localStorage.removeItem(LS_SESS_KEY);
+  }
+}
+
+function loadSavedSession(){
+  try {
+    const raw = sessionStorage.getItem(LS_SESS_KEY) || localStorage.getItem(LS_SESS_KEY);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(parsed && parsed.role) return parsed;
+    }
+  } catch(e){}
+  return null;
+}
+
 async function signOut(){
-  sessionStorage.removeItem(LS_SESS_KEY);
-  localStorage.removeItem(LS_SESS_KEY);
+  saveSession(null);
+  document.title = 'Fabric Pro Login';
   showView('login');
+  loadPublicBranding();
+}
+
+// === PER-PARTY CUSTOMER PORTAL ACCOUNTS ===
+function generatePartyPassword(){
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+  let out = '';
+  for(let i = 0; i < 10; i++) out += chars[Math.floor(Math.random() * chars.length)];
+  return out;
+}
+
+async function fetchCustomerAccountsList(){
+  if(sbClient){
+    const { data, error } = await sbClient.from('customer_users').select('username,party_id,created_at').order('username', { ascending: true });
+    if(!error && data) return data.map(r => ({ username: r.username, party: r.party_id }));
+  }
+  try {
+    const local = JSON.parse(localStorage.getItem(LS_CUST_USERS_KEY) || '[]');
+    return local.map(r => ({ username: r.username, party: r.party_id || r.party }));
+  } catch(e){ return []; }
 }
 
 async function loadAccounts(){
-  if($('portalAccounts')) $('portalAccounts').innerHTML = '<p class="muted small">Direct client link mode active — clients do not need a login password. Share the Direct Client Order Link above.</p>';
+  try {
+    const a = await fetchCustomerAccountsList();
+    if($('portalAccounts')){
+      $('portalAccounts').innerHTML = table(
+        ['Party', 'Username', 'Login Link'],
+        a.map(x => row(
+          td(esc(partyName(x.party))),
+          td(`<b>${esc(x.username)}</b>`),
+          td(`<span class="muted small">${esc(getMainLoginUrl())}</span>`)
+        ))
+      );
+    }
+  } catch(e){
+    if($('portalAccounts')) $('portalAccounts').textContent = e.message;
+  }
 }
+
 function openPartyPortal(id){
   go('portaladmin');
   if($('portalParty')) $('portalParty').value = id;
-}
-async function issueAccount(){
-  copyClientOrderLink();
-}
-async function disableAccount(){
-  toast('Direct client order link is active.');
+  if($('portalCredentials')){
+    $('portalCredentials').textContent = '';
+    $('portalCredentials').classList.add('hidden');
+  }
 }
 
+async function issueAccount(){
+  const id = val('portalParty');
+  if(!id) return alert('Select a party');
+  if(!confirm('Create or reset this customer login? Old password will stop working.')) return;
+  try {
+    const username = id.toLowerCase();
+    const password = generatePartyPassword();
+    if(sbClient){
+      const { error } = await sbClient.from('customer_users').upsert({
+        username, party_id: id, password, created_at: new Date().toISOString()
+      });
+      if(error) throw error;
+    } else {
+      const local = JSON.parse(localStorage.getItem(LS_CUST_USERS_KEY) || '[]').filter(x => x.username !== username);
+      local.push({ username, party_id: id, password });
+      localStorage.setItem(LS_CUST_USERS_KEY, JSON.stringify(local));
+    }
+    const credsText = 'Login Link: ' + getMainLoginUrl() + ' | Username: ' + username + ' | Password: ' + password;
+    if($('portalCredentials')){
+      $('portalCredentials').innerHTML =
+        `<div><b>Customer Login Ready (${esc(partyName(id))}):</b><br>` +
+        `Link: <code>${esc(getMainLoginUrl())}</code> &nbsp;|&nbsp; Username: <code>${esc(username)}</code> &nbsp;|&nbsp; Password: <code>${esc(password)}</code></div>` +
+        `<div style="margin-top:8px"><button type="button" class="btn tiny primary" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(credsText)}').then(()=>toast('Credentials copied!'))">Copy Login Details</button></div>`;
+      $('portalCredentials').classList.remove('hidden');
+    }
+    toast('Customer login created for ' + partyName(id));
+    await loadAccounts();
+  } catch(e){
+    alert('Could not create login: ' + e.message);
+  }
+}
+
+async function disableAccount(){
+  const id = val('portalParty');
+  if(!id) return alert('Select a party');
+  if(!confirm('Disable customer portal access for ' + partyName(id) + '?')) return;
+  try {
+    const username = id.toLowerCase();
+    if(sbClient){
+      const { error } = await sbClient.from('customer_users').delete().eq('username', username);
+      if(error) throw error;
+    } else {
+      const local = JSON.parse(localStorage.getItem(LS_CUST_USERS_KEY) || '[]').filter(x => x.username !== username);
+      localStorage.setItem(LS_CUST_USERS_KEY, JSON.stringify(local));
+    }
+    if($('portalCredentials')){
+      $('portalCredentials').classList.add('hidden');
+      $('portalCredentials').textContent = '';
+    }
+    toast('Customer login disabled');
+    await loadAccounts();
+  } catch(e){
+    alert('Could not disable login: ' + e.message);
+  }
+}
+
+// === ONLINE ORDERS INBOX & BELL ===
 async function fetchOnlineOrdersList(){
   if(sbClient){
     const { data, error } = await sbClient.from('online_orders').select('*').order('created_at', { ascending: false });
@@ -514,7 +720,7 @@ async function fetchOnlineOrdersList(){
       return data.map(r => ({
         id: r.id,
         party: r.party_id || '',
-        partyName: r.customer_name + (r.customer_phone ? ' (' + r.customer_phone + ')' : ''),
+        partyName: (r.party_id && party(r.party_id) ? partyName(r.party_id) : r.customer_name) + (r.customer_phone ? ' (' + r.customer_phone + ')' : ''),
         customerName: r.customer_name,
         customerPhone: r.customer_phone || '',
         customerCity: r.customer_city || '',
@@ -549,8 +755,11 @@ async function loadInbox(){
     updateClientLinkField();
     if(current !== 'portaladmin') return;
     if($('inboxList') && $('inboxList').querySelector('input:focus, select:focus')) return;
-    const partyOptions = '<option value="__AUTO__">Auto-create / match party by name</option>' + db.parties.map(p => `<option value="${esc(p.id)}">${esc(p.name)} (${esc(p.id)})</option>`).join('');
-    $('inboxList').innerHTML = a.map((x, j) => `
+    $('inboxList').innerHTML = a.map((x, j) => {
+      const preSel = x.party || '__AUTO__';
+      const partyOptions = '<option value="__AUTO__">Auto-create / match party by name</option>' +
+        db.parties.map(p => `<option value="${esc(p.id)}"${p.id === preSel ? ' selected' : ''}>${esc(p.name)} (${esc(p.id)})</option>`).join('');
+      return `
       <div class="panel">
         <h3>${esc(x.partyName || x.customerName)} · ${esc(x.status)}</h3>
         <p class="muted small">${esc(x.id)} · ${esc(x.created)} ${x.customerCity ? '· ' + esc(x.customerCity) : ''} ${x.orderId ? '· ' + esc(x.orderId) : ''}</p>
@@ -558,8 +767,8 @@ async function loadInbox(){
         ${x.status === 'New' ? `<div class="toolbar"><label class="small muted">Link to Party:</label><select id="inboxParty${j}" style="max-width:280px">${partyOptions}</select></div>` : ''}
         <div class="scroll">${table(['Item','Size / colour','Qty',...(x.status==='New'?['Selling rate (PKR)']:[])], x.items.map((i, k) => row(td(esc(i.desc)), td(esc(i.variant)), td(esc(i.qty)), ...(x.status==='New'?[td(`<input id="inboxRate${j}_${k}" type="number" min="0" max="1000000000" step="0.01" placeholder="Required">`)]:[]))))}</div>
         <div class="toolbar" style="margin-top:10px">${x.status === 'New' ? `<button class="btn green" onclick="decideInbox(${j},'accept')">Approve &amp; create order</button><button class="btn danger" onclick="decideInbox(${j},'reject')">Decline</button>` : ''}<button class="btn danger" onclick="deleteOnlineOrder('${esc(x.id)}')">Delete</button></div>
-      </div>
-    `).join('') || '<p class="muted">No online orders yet. Share the client link above to receive orders.</p>';
+      </div>`;
+    }).join('') || '<p class="muted">No online orders yet. Share the client link or create a customer login above.</p>';
   } catch(e){
     if(current === 'portaladmin' && $('inboxList')) $('inboxList').textContent = e.message;
   }
@@ -580,7 +789,7 @@ async function decideInbox(j, action){
   try {
     let createdOrderId = null;
     if(action === 'accept'){
-      const selParty = $('inboxParty' + j) ? $('inboxParty' + j).value : '__AUTO__';
+      const selParty = $('inboxParty' + j) ? $('inboxParty' + j).value : (x.party || '__AUTO__');
       let pid = selParty !== '__AUTO__' ? selParty : '';
       if(!pid){
         const cname = (x.customerName || x.partyName || 'Online Client').trim();
@@ -628,7 +837,6 @@ async function decideInbox(j, action){
   }
 }
 
-
 async function deleteOnlineOrder(id){
   if(!confirm('Delete this online order (' + id + ') permanently?')) return;
   try {
@@ -672,6 +880,7 @@ async function saveCloudSettings(){
       await hydrateFromCloudOrSeed();
       subscribeRealtimeOrders();
       await loadInbox();
+      await loadAccounts();
       if($('sbStatusText')) $('sbStatusText').textContent = '✓ Connected & synced!';
       toast('Supabase connected successfully');
     } catch(e){
@@ -688,7 +897,7 @@ async function pushLocalToSupabase(){
   try {
     const { error } = await sbClient.from('app_state').upsert({ id: 1, revision: revision || 1, payload: db, updated_at: new Date().toISOString() });
     if(error) throw error;
-    toast('All business data pushed to Supabase!');
+    toast('All business data & logo pushed to Supabase!');
   } catch(e){ alert('Sync failed: ' + e.message); }
 }
 
@@ -702,7 +911,9 @@ function subscribeRealtimeOrders(){
   } catch(e){ console.warn('Realtime subscribe warning:', e); }
 }
 
-// === CLIENT ORDER VIEW LOGIC ===
+// === CUSTOMER / CLIENT PORTAL VIEW LOGIC ===
+let activeCustomerParty = null; // null = direct /order guest mode; object = logged-in party mode
+
 function getClientToken(){
   let t = localStorage.getItem(LS_CLIENT_TOKEN_KEY);
   if(!t){ t = 'CLT-' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(LS_CLIENT_TOKEN_KEY, t); }
@@ -722,33 +933,75 @@ function coAddLine(){
 async function coLoadHistory(){
   const hist = $('coHistory');
   if(!hist) return;
-  const myToken = getClientToken();
   try {
     let rows = [];
-    if(sbClient){
-      const { data, error } = await sbClient.from('online_orders').select('*').eq('client_token', myToken).order('created_at', { ascending: false });
-      if(!error && data) rows = data;
+    const state = await fetchPublicState();
+    if(state && state.settings) applyBrandBranding(state.settings);
+    const liveOrders = (state && Array.isArray(state.orders)) ? state.orders : [];
+
+    if(activeCustomerParty){
+      if(sbClient){
+        const { data, error } = await sbClient.from('online_orders').select('*').eq('party_id', activeCustomerParty.id).order('created_at', { ascending: false });
+        if(!error && data) rows = data;
+      } else {
+        rows = JSON.parse(localStorage.getItem(LS_ORDERS_KEY) || '[]').filter(x => x.party === activeCustomerParty.id || x.party_id === activeCustomerParty.id);
+      }
     } else {
-      rows = JSON.parse(localStorage.getItem(LS_ORDERS_KEY) || '[]').filter(x => x.clientToken === myToken);
+      const myToken = getClientToken();
+      if(sbClient){
+        const { data, error } = await sbClient.from('online_orders').select('*').eq('client_token', myToken).order('created_at', { ascending: false });
+        if(!error && data) rows = data;
+      } else {
+        rows = JSON.parse(localStorage.getItem(LS_ORDERS_KEY) || '[]').filter(x => x.clientToken === myToken);
+      }
     }
-    hist.innerHTML = rows.map(x => `
+
+    hist.innerHTML = rows.map(x => {
+      const oid = x.order_id || x.orderId || '';
+      const linked = oid ? liveOrders.find(o => o.id === oid) : null;
+      const displayStatus = linked ? linked.status : (x.status || 'New');
+      return `
       <article>
-        <b>${esc(x.id)}</b> · ${esc(x.status || 'New')} ${x.order_id || x.orderId ? '· ' + esc(x.order_id || x.orderId) : ''}<br>
+        <b>${esc(x.id)}</b> · ${esc(displayStatus)} ${oid ? '· ' + esc(oid) : ''}<br>
         <small>${esc((x.created_at || x.created || '').slice(0, 19).replace('T', ' '))}</small>
         <p>${(x.items || []).map(i => `${esc(i.desc)} · ${esc(i.variant || '')} × ${esc(i.qty)}`).join('<br>')}</p>
         ${x.notes ? `<small>${esc(x.notes)}</small>` : ''}
-      </article>
-    `).join('') || '<p>No orders submitted from this device yet.</p>';
+      </article>`;
+    }).join('') || '<p>No orders yet.</p>';
   } catch(e){
     hist.textContent = e.message;
   }
 }
 
-function initClientOrderPage(){
+async function initClientOrderPage(partyObj = null){
+  activeCustomerParty = partyObj;
   initSupabaseClient();
+  await loadPublicBranding();
+
+  if(partyObj){
+    document.title = (partyObj.name || 'Customer') + ' — Customer Portal';
+    if($('portalSubLabel')) $('portalSubLabel').textContent = 'Customer Portal';
+    if($('coBrandName')) $('coBrandName').textContent = partyObj.name;
+    if($('coLogout')) $('coLogout').classList.remove('hidden');
+    if($('coGuestFields')) $('coGuestFields').classList.add('hidden');
+    if($('coName')){ $('coName').value = partyObj.name || ''; $('coName').required = false; }
+    if($('coPhone')){ $('coPhone').value = partyObj.phone || ''; $('coPhone').required = false; }
+    if($('coCity')){ $('coCity').value = partyObj.city || ''; }
+  } else {
+    document.title = 'Fabric Pro — Online Order';
+    if($('portalSubLabel')) $('portalSubLabel').textContent = 'Online Order Form';
+    if($('coBrandName')) $('coBrandName').textContent = 'Place Your Order';
+    if($('coLogout')) $('coLogout').classList.add('hidden');
+    if($('coGuestFields')) $('coGuestFields').classList.remove('hidden');
+    if($('coName')) $('coName').required = true;
+    if($('coPhone')) $('coPhone').required = true;
+  }
+
   if($('coLines') && $('coLines').children.length === 0) coAddLine();
   if($('coAdd')) $('coAdd').onclick = coAddLine;
   if($('coRefresh')) $('coRefresh').onclick = coLoadHistory;
+  if($('coLogout')) $('coLogout').onclick = signOut;
+
   if($('coForm')){
     $('coForm').onsubmit = async e => {
       e.preventDefault();
@@ -764,21 +1017,24 @@ function initClientOrderPage(){
         if(!items.length) throw Error('Add at least one item');
         const id = 'REQ-' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
         const myToken = getClientToken();
-        const name = $('coName').value.trim();
-        const phone = $('coPhone').value.trim();
-        const city = $('coCity').value.trim();
+        const partyId = activeCustomerParty ? activeCustomerParty.id : null;
+        const name = activeCustomerParty ? activeCustomerParty.name : $('coName').value.trim();
+        const phone = activeCustomerParty ? (activeCustomerParty.phone || '') : $('coPhone').value.trim();
+        const city = activeCustomerParty ? (activeCustomerParty.city || '') : $('coCity').value.trim();
         const delivery = $('coDelivery').value;
         const notes = $('coNotes').value.trim();
+
         if(sbClient){
           const { error } = await sbClient.from('online_orders').insert({
-            id, client_token: myToken, customer_name: name, customer_phone: phone,
+            id, client_token: myToken, party_id: partyId, customer_name: name, customer_phone: phone,
             customer_city: city, items, delivery, notes, status: 'New'
           });
           if(error) throw error;
         } else {
           const list = JSON.parse(localStorage.getItem(LS_ORDERS_KEY) || '[]');
           list.unshift({
-            id, clientToken: myToken, partyName: name + (phone ? ' (' + phone + ')' : ''),
+            id, clientToken: myToken, party: partyId || '', party_id: partyId || '',
+            partyName: name + (phone ? ' (' + phone + ')' : ''),
             customerName: name, customerPhone: phone, customerCity: city,
             items, delivery, notes, status: 'New', created: new Date().toISOString().slice(0, 19).replace('T', ' ')
           });
@@ -799,7 +1055,7 @@ function initClientOrderPage(){
       }
     };
   }
-  coLoadHistory();
+  await coLoadHistory();
 }
 
 // === ROUTING & LOGIN CONTROLLER ===
@@ -829,7 +1085,16 @@ async function bootAdminApp(){
   await hydrateFromCloudOrSeed();
   populateCloudSettingsForm();
   await loadInbox();
+  await loadAccounts();
   subscribeRealtimeOrders();
+}
+
+async function bootCustomerApp(sess){
+  showView('order');
+  const state = await fetchPublicState();
+  const foundParty = state && Array.isArray(state.parties) ? state.parties.find(p => p.id === sess.partyId) : null;
+  const partyObj = foundParty || { id: sess.partyId, name: sess.partyName || sess.username, phone: sess.partyPhone || '', city: sess.partyCity || '' };
+  await initClientOrderPage(partyObj);
 }
 
 $('fpLoginForm').onsubmit = async e => {
@@ -838,25 +1103,63 @@ $('fpLoginForm').onsubmit = async e => {
   const u = $('fpLoginU').value.trim().toLowerCase();
   const p = $('fpLoginP').value;
   initSupabaseClient();
-  let ok = false;
+
+  // 1. Check Admin Login
+  let adminOk = false;
   if(sbClient){
     try {
       const { data } = await sbClient.from('admin_users').select('username,password').eq('username', u).maybeSingle();
-      if(data && data.password === p) ok = true;
-    } catch(err){ console.warn('Supabase auth check fallback:', err); }
+      if(data && data.password === p) adminOk = true;
+    } catch(err){ console.warn('Supabase admin auth fallback:', err); }
   }
-  if(!ok){
+  if(!adminOk){
     const cfg = getCloudConfig();
-    if(u === cfg.adminUser && p === cfg.adminPass) ok = true;
+    if(u === cfg.adminUser && p === cfg.adminPass) adminOk = true;
   }
-  if(!ok){
-    $('loginMessage').textContent = 'Invalid username or password';
+  if(adminOk){
+    saveSession({ role: 'admin', username: u });
+    $('fpLoginP').value = '';
+    await bootAdminApp();
     return;
   }
-  sessionStorage.setItem(LS_SESS_KEY, '1');
-  localStorage.setItem(LS_SESS_KEY, '1');
-  $('fpLoginP').value = '';
-  await bootAdminApp();
+
+  // 2. Check Per-Party Customer Login
+  let custMatch = null;
+  if(sbClient){
+    try {
+      const { data } = await sbClient.from('customer_users').select('username,party_id,password').eq('username', u).maybeSingle();
+      if(data && data.password === p) custMatch = { username: data.username, partyId: data.party_id };
+    } catch(err){ console.warn('Supabase customer auth fallback:', err); }
+  }
+  if(!custMatch){
+    try {
+      const local = JSON.parse(localStorage.getItem(LS_CUST_USERS_KEY) || '[]');
+      const found = local.find(x => x.username === u && x.password === p);
+      if(found) custMatch = { username: found.username, partyId: found.party_id || found.party };
+    } catch(err){}
+  }
+  if(custMatch){
+    const state = await fetchPublicState();
+    const foundParty = state && Array.isArray(state.parties) ? state.parties.find(x => x.id === custMatch.partyId) : null;
+    if(state && Array.isArray(state.parties) && !foundParty){
+      $('loginMessage').textContent = 'Party account is no longer active';
+      return;
+    }
+    const sess = {
+      role: 'customer',
+      username: custMatch.username,
+      partyId: custMatch.partyId,
+      partyName: foundParty ? foundParty.name : custMatch.partyId,
+      partyPhone: foundParty ? (foundParty.phone || '') : '',
+      partyCity: foundParty ? (foundParty.city || '') : ''
+    };
+    saveSession(sess);
+    $('fpLoginP').value = '';
+    await bootCustomerApp(sess);
+    return;
+  }
+
+  $('loginMessage').textContent = 'Invalid username or password';
 };
 
 window.addEventListener('storage', e => {
@@ -865,22 +1168,30 @@ window.addEventListener('storage', e => {
   }
 });
 
-(function bootRouter(){
+(async function bootRouter(){
   if(isClientOrderRoute()){
-    document.title = 'Fabric Pro — Online Order';
     showView('order');
-    initClientOrderPage();
-  } else if(sessionStorage.getItem(LS_SESS_KEY) === '1' || localStorage.getItem(LS_SESS_KEY) === '1'){
-    bootAdminApp();
+    await initClientOrderPage(null);
   } else {
-    document.title = 'Fabric Pro Login';
-    showView('login');
+    const saved = loadSavedSession();
+    if(saved && saved.role === 'admin'){
+      await bootAdminApp();
+    } else if(saved && saved.role === 'customer'){
+      await bootCustomerApp(saved);
+    } else {
+      document.title = 'Fabric Pro Login';
+      showView('login');
+      await loadPublicBranding();
+    }
   }
   setInterval(() => {
     if(!$('fp-admin-view').classList.contains('fp-view-hidden') && current !== 'portaladmin'){
       loadInbox();
     }
-  }, 10000);
+    if(!$('fp-order-view').classList.contains('fp-view-hidden')){
+      coLoadHistory();
+    }
+  }, 15000);
 })();
 </script>
 </body></html>
